@@ -286,14 +286,36 @@ main {
 .masthead nav {
   gap: clamp(18px, 3.25vw, 68px);
 }
-.masthead nav svg {
-  height: 1.2em;
-  transform: rotate(-8deg);
+.masthead .hello,
+.chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 750;
+  border-radius: 2em 1.8em 2.2em 1.7em;
+  text-shadow: none;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.2;
 }
 .masthead .hello {
-  color: var(--lemon);
+  background: var(--lemon);
+  color: #123b33;
+  padding: 0.6em 1em;
+  rotate: -2deg;
+  box-shadow: 1px 3px 0 #172f552b;
 }
-.masthead nav a:hover,
+.masthead .hello svg,
+.chat svg {
+  width: 1.32em;
+  height: 1.32em;
+  rotate: -6deg;
+}
+.masthead .hello:is(:hover, :focus-visible) {
+  background: #fff9db;
+  outline-color: var(--milk);
+}
+.masthead nav a:not(.hello):hover,
 .cover .intro p a:hover {
   color: var(--lemon);
   text-decoration: underline;
@@ -604,7 +626,6 @@ em {
   color: var(--red);
 }
 .ask,
-.copy,
 footer a {
   display: inline-flex;
   align-items: center;
@@ -616,14 +637,14 @@ footer a {
   min-height: 44px;
   margin-top: 0.34em;
 }
-:is(.ask, .copy, footer a) svg {
+:is(.ask, footer a) svg {
   width: 2em;
   transition: transform 0.23s;
 }
-:is(.ask, .copy, footer a):hover {
+:is(.ask, footer a):hover {
   text-decoration: underline;
 }
-:is(.ask, .copy, footer a):hover svg {
+:is(.ask, footer a):hover svg {
   transform: translateX(6px);
 }
 .performance {
@@ -722,16 +743,10 @@ footer a {
   padding: 3% 4%;
   font-size: clamp(15px, 1.25vw, 21px);
 }
-.letter small {
-  display: block;
-  font-size: max(13px, 0.8em);
-  color: #574533;
-  margin-top: 0.9em;
-}
 .letter label {
   display: block;
-  margin: 1.3em 0 0.3em;
-  font-weight: 640;
+  margin-bottom: 0.45em;
+  font-weight: 650;
 }
 textarea {
   width: 100%;
@@ -749,11 +764,35 @@ textarea {
 .bottom {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.65em 1em;
   flex-wrap: wrap;
+  margin-top: 1.35em;
 }
-.copy {
-  font-size: 1.05em;
+.chat {
+  gap: 0.5em;
+  padding: 0.76em 1.2em;
+  min-height: 48px;
+  background: #106349;
+  color: white;
+  font-size: 1.06em;
+}
+.chat:is(:hover, :focus-visible) {
+  background: #084937;
+  outline-color: var(--ink);
+}
+.bottom :is(a, button):not(.chat) {
+  color: var(--blue);
+  text-decoration: underline;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.copy:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+#feedback:empty {
+  position: absolute;
 }
 footer {
   padding: 2.2em 10% 2.2em 6%;
@@ -865,8 +904,13 @@ html[data-motion="off"] .pile:hover [data-slot="1"] {
     width: 8vw;
     min-width: 24px;
   }
-  .masthead .hello svg {
-    display: none;
+  .masthead .hello {
+    padding: 0.5em 0.75em;
+    gap: 0.3em;
+  }
+  .chat {
+    width: 100%;
+    padding-inline: 0.6em;
   }
   .cover .intro {
     top: 10%;
@@ -1013,6 +1057,11 @@ html[data-motion="off"] .pile:hover [data-slot="1"] {
   }
   .performance .words {
     width: 100%;
+  }
+}
+@media (max-width: 359px) {
+  .masthead .hello svg {
+    display: none;
   }
 }
 @media (max-aspect-ratio: 4/5) and (min-height: 970px) {

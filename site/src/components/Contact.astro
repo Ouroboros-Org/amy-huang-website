@@ -1,117 +1,115 @@
 ---
-import { render, type CollectionEntry } from "astro:content";
+import { render } from "astro:content";
 import { getSite } from "../lib/site";
-import { channelLabels, contactHref, type Channel } from "../lib/contact";
+import { canPrefill, withMessage } from "../lib/contact";
 import Sketch from "./Sketch.astro";
+
 interface Props {
-  topic?: CollectionEntry<"chapters">["data"]["cta"];
+  message?: string;
 }
-const { topic } = Astro.props;
-const { settings, contact } = await getSite();
+const { settings, contact, whatsapp, enquiry } = await getSite();
+const { message = enquiry.message } = Astro.props;
 const { Content } = await render(contact);
-const channels = (Object.keys(channelLabels) as Channel[]).map((channel) => ({
-  channel,
-  href: contactHref(channel, settings.contact),
-}));
-const message = topic?.message ?? "Hi Amy! I wanted to ask you about";
+const words = contact.data.title.split(" ");
+const last = words.pop();
+const { email, instagram } = settings.contact;
+const mail = email && "mailto:" + email;
+const direct = whatsapp && canPrefill(whatsapp);
+const Note = direct ? "form" : "div";
 ---
 
 <section
   id="contact"
   data-draft={contact.data.draft || undefined}
+  data-placeholder={
+    whatsapp ? undefined : "Set PUBLIC_WHATSAPP_URL in Vercel and redeploy"
+  }
   aria-labelledby="hi"
 >
   <div class="sign">
     <Sketch name="amydraw" />
     <h2 id="hi">
-      Say <em>hi!</em>
+      {words.join(" ")} <em>{last}</em>
     </h2>
-    <p>{contact.data.title}</p>
     <Content />
   </div>
-  <div class="letter">
-    <label for="draft">Your message</label>
-    <textarea id="draft" rows="3">{message + " "}</textarea>
+  <Note
+    class="letter"
+    action={direct ? whatsapp : undefined}
+    method={direct ? "get" : undefined}
+  >
+    <label for="draft">
+      {whatsapp && !direct ? "Copy your message into WhatsApp" : "Your message"}
+    </label>
+    <textarea id="draft" name="text" rows="3">{message}</textarea>
     <div class="bottom">
-      <button type="button" class="copy" hidden>
-        Copy message <Sketch name="next" />
-      </button>
-      <span id="feedback" role="status"></span>
+      {direct ? (
+        <button class="chat" type="submit">
+          <Sketch name="chat" /> {enquiry.label}
+        </button>
+      ) : (
+        <>
+          {whatsapp && (
+            <a class="chat" href={whatsapp}>
+              <Sketch name="chat" /> {enquiry.label}
+            </a>
+          )}
+          <button type="button" class={whatsapp ? "copy" : "chat copy"} hidden>
+            {whatsapp ? (
+              "Copy message"
+            ) : (
+              <>
+                <Sketch name="chat" /> Copy for WhatsApp
+              </>
+            )}
+          </button>
+          <span id="feedback" role="status"></span>
+          {!whatsapp && <noscript>Copy your note into WhatsApp.</noscript>}
+        </>
+      )}
+      {mail && (
+        <a data-mail={mail} href={withMessage(mail, message)}>
+          Email
+        </a>
+      )}
+      {instagram && (
+        <a
+          href={
+            "https://www.instagram.com/" + instagram.replace(/^@/, "") + "/"
+          }
+        >
+          Instagram
+        </a>
+      )}
     </div>
-    <div class="channels">
-      {channels.map(({ channel, href }) => {
-        return href ? (
-          <a href={href} data-channel={channel}>
-            {channelLabels[channel]}
-          </a>
-        ) : (
-          <span data-placeholder={"Missing " + channelLabels[channel]}>
-            {channelLabels[channel]}
-          </span>
-        );
-      })}
-    </div>
-    {!channels.some((link) => link.href) ? (
-      <small>
-        Preview only. You can copy your message here. Sending will be available
-        once Amy adds her contact details.
-      </small>
-    ) : (
-      <small>
-        Open a chat or email to send your message. For Instagram, copy it first.{" "}
-        {settings.replyNote}
-      </small>
-    )}
-  </div>
+  </Note>
 </section>
 <script>
   import { withMessage } from "../lib/contact";
   const draft = document.querySelector<HTMLTextAreaElement>("#draft")!;
-  const feedback = document.querySelector<HTMLElement>("#feedback")!;
-  const copy = document.querySelector<HTMLButtonElement>(".copy")!;
-  const links = [
-    ...document.querySelectorAll<HTMLAnchorElement>("[data-channel]"),
-  ].map((link) => ({ link, base: link.href }));
+  const mail = document.querySelector<HTMLAnchorElement>("[data-mail]");
+  const copy = document.querySelector<HTMLButtonElement>(".copy");
+  const feedback = document.querySelector<HTMLElement>("#feedback");
   function update() {
-    feedback.textContent = "";
-    copy.disabled = !draft.value.trim();
-    for (const { link, base } of links)
-      link.href = withMessage(base, draft.value);
+    if (mail) mail.href = withMessage(mail.dataset.mail!, draft.value);
+    if (feedback) feedback.textContent = "";
+    if (copy) copy.disabled = !draft.value.trim();
   }
-  draft.addEventListener("input", update);
-  copy.hidden = false;
-  copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(draft.value);
-      feedback.textContent = "Copied!";
-    } catch {
-      draft.focus();
-      draft.select();
-      feedback.textContent = "Select Copy on your device.";
-    }
-  });
-  update();
+  if (copy && feedback) {
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(draft.value);
+        feedback.textContent = "Copied!";
+      } catch {
+        draft.focus();
+        draft.select();
+        feedback.textContent = "Select Copy on your device.";
+      }
+    });
+  }
+  if (mail || copy) {
+    draft.addEventListener("input", update);
+    update();
+  }
 </script>
-<style>
-  .channels {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45em 1em;
-    margin-top: 1em;
-    font-weight: 650;
-  }
-  .channels a {
-    color: var(--blue);
-  }
-  .channels span {
-    font-size: 0.875em;
-    color: #6b594a;
-  }
-  .letter label {
-    margin-top: 0;
-  }
-  .copy:disabled {
-    opacity: 0.55;
-    cursor: default;
-  }
-</style>

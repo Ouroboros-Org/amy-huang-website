@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { whatsappUrl } from "../src/lib/contact.ts";
 
 // Check the actual static output, including links generated from Markdown.
 const offerings = ["/teaching/", "/performing/", "/hair/", "/drone/"];
@@ -98,5 +99,48 @@ test("both lake scenes have matching stills and no autoplay dependency", () => {
     assert.match(attributes, /\bloop\b/);
     assert.match(attributes, /preload="none"/);
     assert.doesNotMatch(attributes, /\bautoplay\b/);
+  }
+});
+
+test("every page has a working enquiry path with or without a dashboard link", () => {
+  for (const route of ["/", ...offerings]) {
+    const html = page(route);
+    const header = html.match(/<a class="hello" href="([^"]+)"/)?.[1];
+    const draft = html.match(
+      /<textarea\b[^>]*name="text"[^>]*>([^<]+)<\/textarea>/,
+    )?.[1];
+    assert.ok(header && draft, route);
+    assert.ok(!html.includes("Preview only"), route);
+    const configured = whatsappUrl(process.env.PUBLIC_WHATSAPP_URL);
+    if (configured) assert.equal(header.split("?")[0], configured, route);
+    if (header === "#contact") {
+      assert.ok(
+        html.includes('data-placeholder="Set PUBLIC_WHATSAPP_URL'),
+        route,
+      );
+      assert.ok(html.includes("Copy for WhatsApp"), route);
+      assert.ok(!/\s(?:href|action)="https:\/\/wa\.me\//.test(html), route);
+      assert.ok(!html.includes("<form"), route);
+      continue;
+    }
+    const target = new URL(header);
+    assert.equal(target.origin, "https://wa.me");
+    assert.ok(
+      !html.includes('data-placeholder="Set PUBLIC_WHATSAPP_URL'),
+      route,
+    );
+    if (target.pathname.startsWith("/message/")) {
+      assert.ok(html.includes('class="chat" href="' + header + '"'), route);
+      assert.ok(html.includes("Copy message"), route);
+      continue;
+    }
+    assert.equal(target.searchParams.get("text"), draft, route);
+    const form = html.match(/<form\b[^>]*>/)?.[0];
+    assert.ok(
+      form?.includes('action="' + target.origin + target.pathname + '"'),
+      route,
+    );
+    assert.match(form, /method="get"/);
+    assert.ok(html.includes('type="submit"'), route);
   }
 });

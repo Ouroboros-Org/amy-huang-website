@@ -1,7 +1,12 @@
 ---
 import Sketch from "./Sketch.astro";
 import { getSite } from "../lib/site";
-const { settings, stops } = await getSite();
+import { withMessage } from "../lib/contact";
+interface Props {
+  message?: string;
+}
+const { settings, stops, whatsapp, enquiry } = await getSite();
+const { message = enquiry.message } = Astro.props;
 const links = [
   ...stops
     .filter((s) => s.id === "teaching" || s.id === "performing")
@@ -43,18 +48,12 @@ const links = [
         ))}
       </div>
     </details>
-    <a href="#contact" class="hello">
-      Say hi{" "}
-      <svg aria-hidden="true" viewBox="0 0 33 26">
-        <path
-          d="M2 5L31 2L30 21L4 24ZM3 6L17 15L30 3M5 22L13 13M21 13L29 20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+    <a
+      class="hello"
+      href={whatsapp ? withMessage(whatsapp, message) : "#contact"}
+      aria-label={whatsapp ? "Open WhatsApp" : "WhatsApp enquiry"}
+    >
+      <Sketch name="chat" /> WhatsApp
     </a>
   </nav>
 </header>

@@ -6,22 +6,13 @@ const { settings, stops } = await getSite();
 
 <footer id="footer">
   <div>
-    <span>
-      {settings.name} · {settings.currentlyIn}
-    </span>
+    <span>{settings.name}</span>
     <nav aria-label="More to explore">
       <a href="/#about">About</a>
       {stops.map((stop) => (
         <a href={"/" + stop.id + "/"}>{stop.data.nav}</a>
       ))}
-      <a
-        href={settings.weddingsUrl ?? "/hair/#canada"}
-        data-placeholder={
-          settings.weddingsUrl ? undefined : "Canadian wedding site URL"
-        }
-      >
-        Weddings in Canada
-      </a>
+      <a href={settings.weddingsUrl ?? "/hair/#canada"}>Weddings in Canada</a>
     </nav>
   </div>
   <a href="/#top">

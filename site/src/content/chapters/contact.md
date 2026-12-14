@@ -1,8 +1,11 @@
 ---
 order: 7
-title: What are you curious about?
+title: Say hi!
 layout: contact
-draft: true
+cta:
+  label: Open WhatsApp
+  message: Hi Amy! I’d love to ask about working together.
+draft: false
 ---
 
-Interested in a class, a performance or a collaboration? I’d love to hear from you. WhatsApp is usually the quickest way to reach me.
+WhatsApp is usually the quickest way to reach me.

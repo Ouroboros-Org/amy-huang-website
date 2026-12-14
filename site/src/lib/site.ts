@@ -1,4 +1,7 @@
 import { getCollection, getEntry } from "astro:content";
+import { whatsappUrl } from "./contact";
+
+const whatsapp = whatsappUrl(import.meta.env.PUBLIC_WHATSAPP_URL);
 
 /**
  * Everything the pages need from the content files: the site settings, the
@@ -24,11 +27,15 @@ export async function getSite() {
   const practice = only("practice");
   const about = only("about");
   const contact = only("contact");
+  const enquiry = contact.data.cta;
+  if (!enquiry) throw new Error("The contact chapter needs a default enquiry.");
   return {
     settings: settingsEntry.data,
+    whatsapp,
     stops: chapters.filter((chapter) => chapter.data.layout === "stop"),
     practice,
     about,
     contact,
+    enquiry,
   };
 }

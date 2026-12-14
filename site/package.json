@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:vercel": "astro build && node scripts/check-launch.mjs dist --production-only",
+    "build:vercel": "npm run build && node scripts/check-launch.mjs dist --production-only",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",

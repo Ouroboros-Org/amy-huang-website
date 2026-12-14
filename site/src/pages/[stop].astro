@@ -8,6 +8,7 @@ import TopBar from "../components/TopBar.astro";
 import Sketch from "../components/Sketch.astro";
 import Braid from "../components/Braid.astro";
 import { getSite } from "../lib/site";
+import { withMessage } from "../lib/contact";
 import "../styles/offering.css";
 
 export async function getStaticPaths() {
@@ -22,7 +23,7 @@ interface Props {
   next: CollectionEntry<"chapters">;
 }
 const { stop, next } = Astro.props;
-const { settings } = await getSite();
+const { settings, whatsapp } = await getSite();
 const { data, id } = stop;
 const { Content } = await render(stop);
 const words = data.kicker!.split(" ");
@@ -33,7 +34,7 @@ const last = words.pop();
   <main class="offering" id="main">
     <article id={id} data-draft={data.draft || undefined}>
       <div class="opening" id="top">
-        <TopBar />
+        <TopBar message={data.cta?.message} />
         <div class="first-page">
           <div class="invitation">
             <h1>
@@ -96,17 +97,24 @@ const last = words.pop();
                 <figcaption>under the lights</figcaption>
               </figure>
             )}
-            {data.badge && <p class="postscript">{data.badge}</p>}
             {id === "hair" && (
               <div id="canada">
                 <h3>Getting married in Canada?</h3>
                 {settings.weddingsUrl ? (
                   <a href={settings.weddingsUrl}>Visit my wedding hair site</a>
                 ) : (
-                  <p data-placeholder="Canadian wedding site URL">
-                    Include your wedding date and location in{" "}
-                    <a href="#contact">your message</a> so I can check my plans.
-                  </p>
+                  <a
+                    href={
+                      whatsapp
+                        ? withMessage(
+                            whatsapp,
+                            "Hi Amy! Are you available for wedding hair in Canada?",
+                          )
+                        : "#contact"
+                    }
+                  >
+                    Check my availability
+                  </a>
                 )}
               </div>
             )}
@@ -133,7 +141,7 @@ const last = words.pop();
       </section>
     </article>
     <div class="back paper">
-      <Contact topic={data.cta} />
+      <Contact message={data.cta?.message} />
       <Footer />
     </div>
   </main>

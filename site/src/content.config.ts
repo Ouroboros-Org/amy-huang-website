@@ -15,7 +15,7 @@ const background = z.object({
   alt: z.string().default(""),
 });
 
-/** One page per stop. All copy remains draft until Amy signs it off. */
+/** New sections stay in draft until reviewed. */
 const chapters = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/chapters" }),
   schema: z.object({
@@ -31,30 +31,24 @@ const chapters = defineCollection({
     lead: z.string().optional(),
     /** A short note in Amy's handwriting. */
     note: z.string().optional(),
-    badge: z.string().optional(),
     facts: z
       .array(z.object({ label: z.string(), value: z.string() }))
       .max(4)
       .default([]),
-    cta: z
-      .object({ label: z.string(), message: z.string().optional() })
-      .optional(),
+    cta: z.object({ label: z.string(), message: z.string() }).optional(),
     background: background.optional(),
     draft: z.boolean().default(true),
   }),
 });
 
-/** Site-wide details: who, where, how to reach her, and the hero's words. */
+/** Shared identity, secondary contact links and the opening scene. */
 const settings = defineCollection({
   loader: file("./src/content/settings.json"),
   schema: z.object({
     name: z.string(),
     role: z.string(),
-    currentlyIn: z.string(),
-    replyNote: z.string(),
     contact: z.object({
-      whatsapp: z.string().optional(),
-      email: z.string().optional(),
+      email: z.email().optional(),
       instagram: z.string().optional(),
     }),
     weddingsUrl: z.url().optional(),

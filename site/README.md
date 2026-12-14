@@ -19,10 +19,20 @@ Use the Node version in `.node-version` (24.22.2), then from this folder:
 | `npm run media:loop`      | Encode a full-screen video.                                                          |
 | `npm run media:cut-intro` | Rebuild the archived city intro.                                                     |
 
+## Set up WhatsApp
+
+1. In the [Vercel project settings](https://vercel.com/marcpauls-projects/amy-huang-website/settings/environment-variables), add `PUBLIC_WHATSAPP_URL` for **Production**. Select **Preview** too if those deployments should open real chats.
+2. Paste Amy’s public `https://wa.me/<number>` link. Use international digits including the country code, without a plus sign or spaces. A WhatsApp Business `https://wa.me/message/<code>` link also works.
+3. Save and [redeploy](https://vercel.com/marcpauls-projects/amy-huang-website/deployments). Open the WhatsApp button and confirm the recipient before sharing the site. No code change is needed when the link changes.
+
+Astro puts the destination in the generated HTML. Use a public booking link only. The site replaces pasted query parameters with the current page’s enquiry. The editable note opens a chat when the visitor submits it. They send it in WhatsApp. For Business short links, visitors can copy the note and paste it into the chat.
+
+For local builds set the same variable in an untracked `.env` in this folder. If it’s empty the header leads to a copyable note, previews work and the custom-domain launch check flags the missing link. Malformed links fail the build.
+
 ## Deploy
 
 The site deploys on [Vercel](https://vercel.com) from this folder (the project's Root
-Directory is `site`). `vercel.json` sets the build to `npm run build:vercel`:
+Directory is `site`). `vercel.json` runs `npm run build:vercel`, which checks the built pages before the launch check.
 
 - **Preview deploys** (every branch and pull request) build normally, placeholders and all,
   so Amy can review work in progress.
@@ -46,9 +56,8 @@ leaves those two out. Vercel serves the built `404.html` for unknown paths.
 
 - The home page in `src/pages/index.astro` links to all four offerings. The header puts classes and shows first. Hair and drone filming share a smaller section, Beyond the practice. The footer and next-page links include all four offerings.
 - `src/pages/[stop].astro` builds an offering page for each Markdown file with the default layout in `src/content/chapters/`. Its filename is the public route. Keep those names stable. The heading, lead, notes, enquiry prompts, draft message and optional clip live in the frontmatter.
-- `src/content/settings.json` holds Amy’s location, the contact channels and optional `weddingsUrl`. Missing details stay marked for the launch check. The Canadian wedding link leads to the hair page until it has a destination.
-- A draft stays in the browser. WhatsApp and email links use its current text when configured. Instagram opens the profile. Copy is available even when no destination is configured.
-- Confirm the words, location, booking details, contact channels and media with Amy before clearing chapter drafts. Run `npm run check:launch` against a local build to see remaining launch work.
+- `src/content/settings.json` holds the opening words and optional email, Instagram and wedding site links. Without a separate `weddingsUrl`, Canadian wedding enquiries go through the hair page to WhatsApp.
+- The contact chapter supplies the general message. Each offering has its own `cta.message`. Keep new chapters in draft until reviewed. Run `npm run check:launch` after a local build to see what’s left.
 
 ## Gallery and motion
 
