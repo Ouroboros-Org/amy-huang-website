@@ -2,35 +2,28 @@
 order: 4
 title: Shows and events
 nav: Performing
-kicker: Fire and LED performance
-lead: Fire and LED shows for events and performances.
-note: in flow
+short: Shows
+kicker: Fire and LED shows
+lead: I bring martial arts, dance and acrobatics to the stage with fire and LED shows. I also perform traditional Shaolin forms.
+note: after dark
 facts:
-  - label: Fire
-    value: "[poi, staff and more]"
-  - label: LED
-    value: "[props and shows]"
-  - label: For
-    value: "[festivals, events, private parties]"
+  - label: Your event
+    value: What are you celebrating, where and when?
+  - label: The space
+    value: A photo helps. Let me know if it’s indoors or outdoors and what your venue allows.
+  - label: The performance
+    value: Fire, LED or Shaolin forms? If you’re unsure, we can talk through what fits.
 cta:
-  label: Book a show on WhatsApp
-  channel: whatsapp
-  message: Hi Amy, I'd like to ask about a performance.
+  label: Ask about a show
+  message: Hi Amy! Are you available to perform at my event?
 background:
-  type: still
-  src: /media/placeholder/fire-stage.svg
-  portrait: /media/placeholder/fire-spin.svg
-  width: 1500
-  height: 1000
-  alt: Placeholder for footage of a fire show at night
-draft: true
+  type: video
+  src: /media/journal/after-dark.mp4
+  poster: /media/journal/after-dark.webp
+  width: 1440
+  height: 810
+  alt: Amy performing with fire on a lawn at night.
+draft: false
 ---
 
-When I found fire flow, something clicked. All the pieces I'd gathered from
-martial arts, acrobatics, dance, and flow came together, and gave me a new way
-to express what I'd been building.
-
-Movement is where I feel most myself. Raw, real, strong, and in flow.
-
-[Amy: what a show looks like, how long it runs, and what she needs from the
-organiser.]
+When I found fire flow, it gave me a way to express what I’d been building for years. Whether it’s a festival stage or a private party, I’d love to hear what you have in mind.

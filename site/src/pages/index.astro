@@ -1,80 +1,134 @@
 ---
-import { getImage } from "astro:assets";
-import aboutPhoto from "../assets/about/photo.webp";
-import amy1 from "../assets/gallery/amy-1.webp";
-import amy2 from "../assets/gallery/amy-2.webp";
-import amy3 from "../assets/gallery/amy-3.webp";
-import amy4 from "../assets/gallery/amy-4.webp";
-import amy5 from "../assets/gallery/amy-5.webp";
-import amy6 from "../assets/gallery/amy-6.webp";
-import lakePhoto from "../assets/gallery/lake.webp";
-import Base from "../layouts/Base.astro";
-import About from "../components/About.astro";
-import Beyond from "../components/Beyond.astro";
-import Contact from "../components/Contact.astro";
-import Effects from "../components/Effects.astro";
-import Footer from "../components/Footer.astro";
-import Gallery from "../components/Gallery.astro";
-import Hero from "../components/Hero.astro";
-import Intro from "../components/Intro.astro";
-import Practice from "../components/Practice.astro";
-import Stops from "../components/Stops.astro";
-import TopBar from "../components/TopBar.astro";
 import { getSite } from "../lib/site";
-
-const { settings, stops, practice, about, contact, links } = await getSite();
-// Her practice gets the work cards; what she also offers, a smaller section.
-const work = stops.filter((stop) => !stop.data.beyond);
-const beyond = stops.filter((stop) => stop.data.beyond);
-
-// The gallery's pictures: Amy's photos and stills from the hero's video (the
-// lake photo is portrait), then each offering's still (a video's poster) and
-// its portrait cut.
-const photos = await Promise.all(
-  [amy1, amy4, aboutPhoto, amy2, lakePhoto, amy5, amy3, amy6].map((src) =>
-    getImage({ src, width: 720, format: "webp" }),
-  ),
-);
-const gallery = [
-  ...photos.map((photo, index) => ({ src: photo.src, portrait: index === 4 })),
-  ...stops.flatMap((stop) => {
-    const media = stop.data.background;
-    if (!media) return [];
-    const still = media.type === "still" ? media.src : media.poster;
-    const portrait =
-      media.type === "still" ? media.portrait : media.portraitPoster;
-    return [
-      ...(still ? [{ src: still }] : []),
-      ...(portrait ? [{ src: portrait, portrait: true }] : []),
-    ];
-  }),
-];
+import shade from "../assets/gallery/in-the-shade.webp";
+import Hero from "../components/Hero.astro";
+import BackgroundMedia from "../components/BackgroundMedia.astro";
+import Gallery from "../components/Gallery.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import Sketch from "../components/Sketch.astro";
+import Base from "../layouts/Base.astro";
+import "../styles/cover.css";
+import "../styles/gallery.css";
+const { settings, stops } = await getSite();
+const classes = stops.find((stop) => stop.id === "teaching")!;
+const shows = stops.find((stop) => stop.id === "performing")!;
 ---
 
 <Base
-  title={`${settings.name}: kung fu teacher and performer`}
-  description="Amy Huang teaches kung fu, performs fire shows and Shaolin forms, does hair and flies drones. Here's what she offers and how to reach her."
+  title={settings.name + " · " + settings.role}
+  description="I’m Amy Huang. I teach Shaolin kung fu, qigong and tai chi, and perform fire and LED shows at festivals and private events."
 >
-  <Intro />
-  <TopBar name={settings.name} role={settings.role} links={links.bar} />
-  <main>
-    <Hero {...settings.hero} />
-    <Gallery sentence={practice.data.title} images={gallery} />
-    <About entry={about} />
-    <Practice entry={practice} />
-    <Stops stops={work} />
-    <Beyond stops={beyond} />
-    <Contact
-      entry={contact}
-      contact={settings.contact}
-      replyNote={settings.replyNote}
-    />
+  <main id="main">
+    <Hero />
+    <div id="work">
+      <section
+        id="card-teaching"
+        class="paper"
+        data-draft={classes.data.draft || undefined}
+      >
+        <div class="spread">
+          <div class="lesson">
+            <div class="training">
+              <BackgroundMedia
+                src="/media/journal/courtyard.mp4"
+                poster="/media/journal/courtyard.webp"
+                alt="Amy practising with the group in a sunlit courtyard."
+              />
+            </div>
+            <figure class="aside-photo">
+              <BackgroundMedia
+                type="still"
+                src={shade.src}
+                alt="Amy sharing a smile with her teacher under the trees."
+              />
+              <figcaption>when it clicks</figcaption>
+            </figure>
+            <svg class="rays" viewBox="0 0 95 92" aria-hidden="true">
+              <path
+                d="M82 61L72 7M51 67Q30 46 21 41M42 84L6 83"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="words">
+            <h2>
+              Learn kung fu <em>with me.</em>
+            </h2>
+            <p>
+              I teach Shaolin kung fu, traditional weapons, qigong and tai chi
+              in private lessons, group classes and workshops.
+            </p>
+            <p>
+              My favourite part is seeing the look on someone’s face when they
+              realise, <i>“I am able.”</i>
+            </p>
+            <a class="ask" href="/teaching/">
+              Classes &amp; workshops <Sketch name="next" />
+            </a>
+          </div>
+        </div>
+      </section>
+      <section
+        class="performance"
+        id="card-performing"
+        data-draft={shows.data.draft || undefined}
+      >
+        <div class="show">
+          <div class="light">
+            <BackgroundMedia
+              src="/media/journal/flames.mp4"
+              poster="/media/journal/flames.webp"
+              alt="Amy turns in the light of the flames."
+            />
+            <span class="shine">
+              <Sketch name="spark" />
+              <Sketch name="spark" />
+              <Sketch name="spark" />
+            </span>
+          </div>
+          <div class="words">
+            <Sketch name="firefriend" />
+            <h2>
+              Fire &amp; LED <em>shows.</em>
+            </h2>
+            <p>
+              When I found fire flow, something clicked. All those years of
+              martial arts, acrobatics and dance came together.
+            </p>
+            <p>
+              I perform at festivals, on stage and at private events. You can
+              also book me for Shaolin forms.
+            </p>
+            <a class="ask" href="/performing/">
+              Shows &amp; events <Sketch name="next" />
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <Gallery />
+    <About />
+    <div class="back paper">
+      <section id="also" aria-labelledby="also-title">
+        <h2 id="also-title">Beyond the practice</h2>
+        <div class="extras">
+          <a href="/hair/">
+            <Sketch name="braid" />
+            <span>Braids &amp; wedding hair</span>
+          </a>
+          <a href="/drone/">
+            <Sketch name="drone" />
+            <span>Drone filming</span>
+          </a>
+        </div>
+      </section>
+      <Contact />
+      <Footer />
+    </div>
   </main>
-  <Footer
-    name={settings.name}
-    currentlyIn={settings.currentlyIn}
-    weddingsUrl={settings.weddingsUrl}
-    links={links.footer}
-  />
-  <Effects />
 </Base>

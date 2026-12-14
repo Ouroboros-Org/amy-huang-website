@@ -1,0 +1,198 @@
+/* Two full scenes also work in document order without scroll effects. */
+.journey,
+.gallery {
+  --screen: max(490px, 100svh);
+  position: relative;
+  color: var(--milk);
+  background: #23438a;
+}
+@media (max-height: 489px) and (min-aspect-ratio: 3/2) {
+  .journey,
+  .gallery {
+    --screen: max(320px, 100svh);
+  }
+}
+.landscape {
+  isolation: isolate;
+  overflow: clip;
+}
+.cover,
+.dusk {
+  position: relative;
+  height: var(--screen);
+  overflow: clip;
+}
+#lake {
+  position: absolute;
+  top: var(--screen);
+}
+.journey.moving {
+  height: calc(2 * var(--screen));
+}
+.moving .landscape {
+  position: sticky;
+  top: 0;
+}
+.moving .dusk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(black 45%, transparent 55%);
+  mask-size: 100% 230%;
+  mask-position: 0 100%;
+}
+.day,
+.land {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+.day {
+  width: clamp(100%, 160svh, 2304px);
+  top: calc(87% - clamp(18vw, 28.8svh, 415px) - var(--rise, 0) * 25%);
+}
+.day .film {
+  aspect-ratio: 16/9;
+}
+@media (max-aspect-ratio: 4/5) {
+  .day {
+    width: 100%;
+    top: calc(92% - var(--rise, 0) * 30%);
+    translate: -50% -48%;
+    mask-image: linear-gradient(transparent 8%, #000 29%);
+  }
+  .day .film {
+    width: 100%;
+    height: calc(0.84 * var(--screen));
+  }
+}
+.dusk {
+  background:
+    linear-gradient(
+      #0b1745d6 0%,
+      #233b788c 21%,
+      #ff957866 54%,
+      transparent 72%
+    ),
+    url("/media/journal/sky.webp") center/cover;
+}
+.land {
+  width: max(100%, 194svh);
+  aspect-ratio: 5/2;
+  top: calc(87% - var(--rise, 1) * 25%);
+  translate: -50% -48%;
+  background: url("/media/journal/fire-pan.webp") center/100% 100% no-repeat;
+}
+/* The 528 by 1008 moving crop sits at (2136, 576) on the 4800 by 1920 panorama. */
+.land .film {
+  position: absolute;
+  left: 44.5%;
+  top: 30%;
+  width: 11%;
+  height: 52.5%;
+  mask-image:
+    linear-gradient(90deg, transparent, black 10%, black 90%, transparent),
+    linear-gradient(transparent, black 8%, black 92%, transparent);
+  mask-composite: intersect;
+}
+.reflection {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  translate: -50% -50%;
+  width: 94%;
+  text-align: center;
+  text-shadow: 0 1px 5px #15265266;
+}
+.balance {
+  width: min(11svh, 8vw, 116px);
+  margin: 0 auto 1.6svh;
+  color: var(--lemon);
+}
+.reflection h2 {
+  font-size: clamp(38px, min(5.4vw, 9svh), 110px);
+  margin-bottom: 0.33em;
+}
+.reflection h2 em {
+  color: var(--lemon);
+  white-space: nowrap;
+  rotate: 1deg;
+}
+.reflection p {
+  font-size: clamp(16px, min(1.45vw, 2.65svh), 27px);
+  font-weight: 600;
+  line-height: 1.55;
+}
+.reflection p span {
+  display: inline-block;
+}
+.reflection p span + span::before {
+  content: "·";
+  padding: 0 0.5em;
+  color: var(--lemon);
+}
+@media (max-aspect-ratio: 4/5), (max-width: 700px) and (max-aspect-ratio: 1/1) {
+  .reflection {
+    top: 19%;
+  }
+  .reflection h2 {
+    font-size: min(10.5vw, 5.9svh);
+    line-height: 1.12;
+  }
+  .reflection h2 em {
+    display: block;
+    margin: 0.07em auto 0.4em;
+    width: fit-content;
+  }
+  .balance {
+    width: min(15vw, 8svh);
+  }
+  .reflection p {
+    font-size: clamp(13px, min(3.9vw, 2.1svh), 20px);
+    max-width: 23em;
+    margin: auto;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+  .reflection p span:nth-child(3)::before {
+    display: none;
+  }
+  .reflection p span:nth-child(odd) {
+    text-align: right;
+  }
+  .reflection p span:nth-child(even) {
+    text-align: left;
+  }
+}
+@media (min-aspect-ratio: 2/1),
+  (max-height: 480px) and (orientation: landscape) {
+  .reflection {
+    top: 16.5%;
+  }
+  .reflection h2 {
+    font-size: min(7vw, 8svh);
+  }
+  .balance {
+    width: 9svh;
+    margin-bottom: 0.6svh;
+  }
+  .reflection p {
+    font-size: max(12px, 3.3svh);
+  }
+}
+@media (max-width: 700px) and (max-aspect-ratio: 1/1) {
+  .cover .intro p {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 410px) {
+  .cover .intro p {
+    font-size: min(5.2vw, 2.95svh);
+  }
+}
+@media (max-width: 860px) {
+  .quick-menu div {
+    min-width: 12em;
+  }
+}

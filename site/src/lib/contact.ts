@@ -1,41 +1,30 @@
-export type Channel = "whatsapp" | "email" | "instagram";
-
-export interface ContactDetails {
-  whatsapp?: string;
-  email?: string;
-  instagram?: string;
+// Only emit an HTTPS chat destination. Each page supplies its own message.
+export function whatsappUrl(value?: string) {
+  const input = value?.trim();
+  if (!input) return;
+  const match = input.match(
+    /^(?:https:\/\/)?wa\.me\/([1-9]\d{6,14}|message\/[a-z0-9_-]+)\/?(?:[?#].*)?$/i,
+  );
+  if (!match) {
+    throw new Error(
+      "Set PUBLIC_WHATSAPP_URL to https://wa.me/<international-number> or https://wa.me/message/<code>.",
+    );
+  }
+  return "https://wa.me/" + match[1].replace(/^message\//i, "message/");
 }
 
-export const channelLabels: Record<Channel, string> = {
-  whatsapp: "WhatsApp",
-  email: "Email",
-  instagram: "Instagram",
-};
+// WhatsApp Business short links manage their own greeting.
+export function canPrefill(url: string) {
+  return (
+    url.startsWith("https://wa.me/") &&
+    !url.startsWith("https://wa.me/message/")
+  );
+}
 
-/**
- * The link for one way to reach Amy, or undefined while that detail is missing,
- * so callers render a placeholder instead of a dead or invented link.
- */
-export function contactHref(
-  channel: Channel,
-  details: ContactDetails,
-  message?: string,
-): string | undefined {
-  switch (channel) {
-    case "whatsapp": {
-      if (!details.whatsapp) return undefined;
-      const number = details.whatsapp.replace(/\D/g, "");
-      const text = message ? `?text=${encodeURIComponent(message)}` : "";
-      return `https://wa.me/${number}${text}`;
-    }
-    case "email": {
-      if (!details.email) return undefined;
-      const subject = message ? `?subject=${encodeURIComponent(message)}` : "";
-      return `mailto:${details.email}${subject}`;
-    }
-    case "instagram": {
-      if (!details.instagram) return undefined;
-      return `https://www.instagram.com/${details.instagram.replace(/^@/, "")}/`;
-    }
-  }
+export function withMessage(base: string, message: string) {
+  if (!message.trim()) return base;
+  const encoded = encodeURIComponent(message);
+  if (base.startsWith("mailto:")) return base + "?body=" + encoded;
+  if (canPrefill(base)) return base + "?text=" + encoded;
+  return base;
 }

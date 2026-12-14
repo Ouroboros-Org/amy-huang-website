@@ -3,11 +3,9 @@
     "id": "site",
     "name": "Amy Huang",
     "role": "Kung fu teacher & performer",
-    "currentlyIn": "Thailand",
-    "replyNote": "I usually reply within [a day or two]",
     "contact": {},
     "hero": {
-      "motto": "More within. More without.",
+      "motto": "More within, more without.",
       "crafts": [
         "Martial Arts",
         "Movement",
@@ -15,7 +13,7 @@
         "Fire/LED Performance"
       ],
       "cue": "Enter my world",
-      "alt": "Amy spinning fire on a ridge below the mountains and on a lawn at night, then stretching and training kung fu with a group in a courtyard."
+      "alt": "Amy spins fire against the mountains, reflected in the lake below."
     }
   }
 ]

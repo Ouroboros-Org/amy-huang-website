@@ -1,92 +1,115 @@
 ---
-import { render, type CollectionEntry } from "astro:content";
-import ContactLinks from "./ContactLinks.astro";
-import type { ContactDetails } from "../lib/contact";
+import { render } from "astro:content";
+import { getSite } from "../lib/site";
+import { canPrefill, withMessage } from "../lib/contact";
+import Sketch from "./Sketch.astro";
 
-/**
- * The last section, back on the light page after the night of her work: "Say
- * hi" in the hero's thin, widely spaced capitals, her invitation large, her
- * words, and the ways to reach her, all centred. Nothing moves here, so an
- * action never shifts under a finger.
- */
 interface Props {
-  entry: CollectionEntry<"chapters">;
-  contact: ContactDetails;
-  replyNote: string;
+  message?: string;
 }
-
-const { entry, contact, replyNote } = Astro.props;
-const { Content } = await render(entry);
-const { title, note, draft } = entry.data;
+const { settings, contact, whatsapp, enquiry } = await getSite();
+const { message = enquiry.message } = Astro.props;
+const { Content } = await render(contact);
+const words = contact.data.title.split(" ");
+const last = words.pop();
+const { email, instagram } = settings.contact;
+const mail = email && "mailto:" + email;
+const direct = whatsapp && canPrefill(whatsapp);
+const Note = direct ? "form" : "div";
 ---
 
 <section
-  class="contact"
-  id={entry.id}
-  data-draft={draft ? "" : undefined}
-  aria-labelledby={`${entry.id}-title`}
+  id="contact"
+  data-draft={contact.data.draft || undefined}
+  data-placeholder={
+    whatsapp ? undefined : "Set PUBLIC_WHATSAPP_URL in Vercel and redeploy"
+  }
+  aria-labelledby="hi"
 >
-  <p class="contact__kicker">Say hi</p>
-  {note && <p class="contact__note hand">{note}</p>}
-  <h2 id={`${entry.id}-title`} data-reveal>
-    {title}
-  </h2>
-  <div class="contact__words prose">
+  <div class="sign">
+    <Sketch name="amydraw" />
+    <h2 id="hi">
+      {words.join(" ")} <em>{last}</em>
+    </h2>
     <Content />
   </div>
-  <ContactLinks details={contact} size="large" class="contact__links" />
-  <p class="contact__reply">{replyNote}</p>
+  <Note
+    class="letter"
+    action={direct ? whatsapp : undefined}
+    method={direct ? "get" : undefined}
+  >
+    <label for="draft">
+      {whatsapp && !direct ? "Copy your message into WhatsApp" : "Your message"}
+    </label>
+    <textarea id="draft" name="text" rows="3">{message}</textarea>
+    <div class="bottom">
+      {direct ? (
+        <button class="chat" type="submit">
+          <Sketch name="chat" /> {enquiry.label}
+        </button>
+      ) : (
+        <>
+          {whatsapp && (
+            <a class="chat" href={whatsapp}>
+              <Sketch name="chat" /> {enquiry.label}
+            </a>
+          )}
+          <button type="button" class={whatsapp ? "copy" : "chat copy"} hidden>
+            {whatsapp ? (
+              "Copy message"
+            ) : (
+              <>
+                <Sketch name="chat" /> Copy for WhatsApp
+              </>
+            )}
+          </button>
+          <span id="feedback" role="status"></span>
+          {!whatsapp && <noscript>Copy your note into WhatsApp.</noscript>}
+        </>
+      )}
+      {mail && (
+        <a data-mail={mail} href={withMessage(mail, message)}>
+          Email
+        </a>
+      )}
+      {instagram && (
+        <a
+          href={
+            "https://www.instagram.com/" + instagram.replace(/^@/, "") + "/"
+          }
+        >
+          Instagram
+        </a>
+      )}
+    </div>
+  </Note>
 </section>
-
-<style>
-  .contact {
-    display: grid;
-    justify-items: center;
-    gap: var(--space-3);
-    padding: var(--space-16) var(--page-margin);
-    border-top: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--text);
-    text-align: center;
+<script>
+  import { withMessage } from "../lib/contact";
+  const draft = document.querySelector<HTMLTextAreaElement>("#draft")!;
+  const mail = document.querySelector<HTMLAnchorElement>("[data-mail]");
+  const copy = document.querySelector<HTMLButtonElement>(".copy");
+  const feedback = document.querySelector<HTMLElement>("#feedback");
+  function update() {
+    if (mail) mail.href = withMessage(mail.dataset.mail!, draft.value);
+    if (feedback) feedback.textContent = "";
+    if (copy) copy.disabled = !draft.value.trim();
   }
-
-  /* The hero's film-title manner: thin capitals set wide, the space after the
-     last letter given back so it centres. */
-  .contact__kicker {
-    margin-inline-end: -0.45em;
-    font-size: 0.8125rem;
-    font-weight: 300;
-    letter-spacing: 0.45em;
-    text-transform: uppercase;
-    color: var(--text-2);
+  if (copy && feedback) {
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(draft.value);
+        feedback.textContent = "Copied!";
+      } catch {
+        draft.focus();
+        draft.select();
+        feedback.textContent = "Select Copy on your device.";
+      }
+    });
   }
-
-  .contact__note {
-    rotate: var(--tilt-n2);
-    color: var(--text);
+  if (mail || copy) {
+    draft.addEventListener("input", update);
+    update();
   }
-
-  .contact h2 {
-    max-width: 26ch;
-    font-size: var(--step-3);
-    line-height: 1.2;
-  }
-
-  .contact__words {
-    color: var(--text-2);
-  }
-
-  .contact__words :global(p) {
-    margin-inline: auto;
-  }
-
-  .contact :global(.contact__links) {
-    justify-content: center;
-    margin-top: var(--space-2);
-  }
-
-  .contact__reply {
-    font-size: var(--step--1);
-    color: var(--text-2);
-  }
-</style>
+</script>

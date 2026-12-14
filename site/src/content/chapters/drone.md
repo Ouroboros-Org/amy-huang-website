@@ -1,23 +1,24 @@
 ---
 order: 6
-title: Beyond the practice
+title: Drone filming
 nav: Drone
+short: Drone
 kicker: Drone filming
-lead: "Drone filming, from the places my travels take me. [Amy: what she films, and for whom.]"
-note: view from up here
+lead: I travel with my drone. If our paths cross, I can film you or a place you love from above.
+note: a little higher
+facts:
+  - label: Where and when?
+    value: Send me a map pin and a date so I can check my travels.
+  - label: What’s in the frame?
+    value: A few words or a reference clip will do.
+  - label: How will you use it?
+    value: Tell me where the footage will go and when you need it.
 cta:
-  label: Ask about drone work on WhatsApp
-  channel: whatsapp
-  message: Hi Amy, I'd like to ask about drone filming.
-beyond: true
-background:
-  type: still
-  src: /media/placeholder/aerial-coast.svg
-  portrait: /media/placeholder/aerial-fields.svg
-  width: 1500
-  height: 1000
-  alt: Placeholder for aerial drone footage of a coastline
-draft: true
+  label: Ask about filming
+  message: Hi Amy! Could we talk about a drone shoot?
+draft: false
 ---
 
-[Amy: what a drone booking includes.]
+A person fills the frame. Pull back a little and you see the path they’re on. Keep going and there’s a whole mountain.
+
+That change of scale is what I love about filming from above.

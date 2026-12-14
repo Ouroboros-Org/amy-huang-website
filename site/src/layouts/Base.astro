@@ -1,8 +1,7 @@
 ---
-import "@fontsource-variable/sora";
-import "@fontsource-variable/caveat";
-// The Latin file of the page's font: preloaded, because the hero heading is the page's largest paint.
-import sansLatin from "@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url";
+import Drawings from "../components/Drawings.astro";
+import Effects from "../components/Effects.astro";
+import sansLatin from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import { CARD_HEIGHT, CARD_WIDTH, palette } from "../lib/brand";
 import { getSite } from "../lib/site";
@@ -70,6 +69,11 @@ const card = Astro.site ? new URL("/social-card.jpg", Astro.site) : undefined;
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <Drawings />
     <slot />
+    <Effects />
   </body>
 </html>

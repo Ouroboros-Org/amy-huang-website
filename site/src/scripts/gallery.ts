@@ -1,95 +1,52 @@
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { whileMotion } from "./live";
+import { motionAllowed, onMotionChange } from "./motion";
 
-gsap.registerPlugin(ScrollTrigger);
+export function initGallery() {
+  const section = document.querySelector<HTMLElement>(".gallery")!;
+  const collage = section.querySelector<HTMLElement>(".collage")!;
+  let frame = 0;
+  let previous = -1;
 
-/** Each card flies out a golden angle round from the last, so they spread evenly. */
-const GOLDEN_ANGLE = 137.5;
-/** Share of the flight one card's journey takes; the rest staggers their starts. */
-const FLIGHT = 0.42;
-/**
- * How far into the flight the section arrives: the screen is already full of
- * pictures, some close and large, some still small at the centre.
- */
-const ARRIVE = 0.5;
+  function paint() {
+    frame = 0;
+    if (!motionAllowed()) return;
+    const { top } = section.getBoundingClientRect();
+    const height = collage.offsetHeight;
+    // The pile starts to open as it enters and stays open as the biography arrives.
+    const p = Math.min(1, Math.max(0, (0.42 - top / height) / 0.86));
+    if (previous === p) return;
+    previous = p;
+    const open = p * p * (3 - 2 * p);
+    collage.style.setProperty("--open", String(open));
+    collage.style.setProperty(
+      "--reveal",
+      String(Math.max(0, (open - 0.62) / 0.38)),
+    );
+  }
 
-/**
- * The gallery pin (`[data-gallery]`): while the section is pinned, each card
- * starts small at the centre of the screen and flies outward past its edge,
- * growing as it comes, one after another. The section arrives with the flight
- * under way and leaves once the last card has gone, so it opens full and ends
- * on the sentence alone. Scroll position drives it, so it stops where the
- * reader stops.
- */
-export function initGallery(): void {
-  const section = document.querySelector<HTMLElement>("[data-gallery]");
-  if (!section) return;
-  const cards = [
-    ...section.querySelectorAll<HTMLElement>("[data-gallery-card]"),
-  ];
-
-  whileMotion(() => {
-    section.classList.add("gallery--live");
-    const context = gsap.context(() => {
-      const flight = gsap.timeline({
-        paused: true,
-        defaults: { ease: "none" },
+  function configure() {
+    const { top, bottom } = section.getBoundingClientRect();
+    section.classList.toggle("spreading", motionAllowed());
+    previous = -1;
+    // Switching to a normal grid must not move the message form out from under the reader.
+    if (bottom <= 0) {
+      window.scrollBy({
+        top: section.getBoundingClientRect().bottom - bottom,
+        behavior: "instant",
       });
-      cards.forEach((card, index) => {
-        const angle = ((200 + index * GOLDEN_ANGLE) * Math.PI) / 180;
-        // Far enough to clear the screen in any direction, at full size.
-        const reach = () =>
-          0.62 * Math.hypot(window.innerWidth, window.innerHeight) +
-          card.offsetWidth;
-        const start = (index / cards.length) * (1 - FLIGHT);
-        flight.fromTo(
-          card,
-          {
-            x: () => Math.cos(angle) * reach() * 0.03,
-            y: () => Math.sin(angle) * reach() * 0.03,
-            scale: 0.1,
-          },
-          {
-            x: () => Math.cos(angle) * reach(),
-            y: () => Math.sin(angle) * reach(),
-            scale: 1.5,
-            duration: FLIGHT,
-            ease: "power2.in",
-          },
-          start,
-        );
-        flight.fromTo(
-          card,
-          { opacity: 0 },
-          { opacity: 1, duration: FLIGHT * 0.18 },
-          start,
-        );
-      });
-      flight.set({}, {}, 1);
+    } else if (top < 0 && !motionAllowed()) {
+      section.scrollIntoView({ behavior: "instant" });
+    }
+    paint();
+  }
 
-      // The scroll runs the flight from ARRIVE to its end. Before the pin, as
-      // the section comes up the screen, it holds the arrival.
-      gsap.fromTo(
-        flight,
-        { progress: ARRIVE },
-        {
-          progress: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-          },
-        },
-      );
-    });
-    return () => {
-      context.revert();
-      section.classList.remove("gallery--live");
-      ScrollTrigger.refresh();
-    };
-  });
+  addEventListener(
+    "scroll",
+    () => {
+      if (motionAllowed() && !frame) frame = requestAnimationFrame(paint);
+    },
+    { passive: true },
+  );
+  new ResizeObserver(paint).observe(collage);
+  onMotionChange(configure);
+  configure();
 }
