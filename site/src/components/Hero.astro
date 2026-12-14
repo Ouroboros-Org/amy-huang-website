@@ -27,6 +27,9 @@ const prints = [
     still: true,
   },
 ];
+const descriptions = prints.map(
+  ({ alt, caption }, i) => `${i + 1} of ${prints.length}. ${alt} “${caption}”`,
+);
 ---
 
 <section class="journey" id="top" aria-labelledby="greeting">
@@ -57,10 +60,16 @@ const prints = [
           type="button"
           class="pile"
           aria-label="Flip through the photos and videos"
+          aria-describedby="notice"
           disabled
         >
           {prints.map(({ clip, caption, alt, still }, index) => (
-            <span class="print" data-slot={index} aria-hidden={index !== 0}>
+            <span
+              class="print"
+              data-slot={index}
+              data-description={descriptions[index]}
+              aria-hidden={index !== 0}
+            >
               <BackgroundMedia
                 type={still ? "still" : "video"}
                 src={"/media/journal/" + clip + (still ? ".webp" : ".mp4")}
@@ -87,7 +96,9 @@ const prints = [
             <Icon name="flip" />
           </span>
         </button>
-        <span class="visually" id="notice" role="status"></span>
+        <span class="visually" id="notice" role="status">
+          {descriptions[0]}
+        </span>
       </div>
       <a href="#lake" class="down">
         {hero.cue} <Icon name="next" />

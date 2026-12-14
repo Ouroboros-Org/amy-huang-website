@@ -158,6 +158,27 @@ test("the signature has a text equivalent and the sun appears only over the lake
   }
 });
 
+test("the flip control describes the first photo and has a caption for each turn", () => {
+  const home = page("/");
+  assert.match(home, /<button[^>]+class="pile"[^>]+aria-describedby="notice"/);
+  const descriptions = [...home.matchAll(/data-description="([^"]+)"/g)].map(
+    (match) => match[1],
+  );
+  const captions = [...home.matchAll(/class="caption">([^<]+)</g)].map(
+    (match) => match[1],
+  );
+  assert.equal(descriptions.length, 3);
+  assert.equal(captions.length, descriptions.length);
+  descriptions.forEach((description, i) => {
+    assert.ok(description.startsWith(`${i + 1} of ${descriptions.length}.`));
+    assert.ok(description.includes(captions[i]));
+  });
+  assert.equal(
+    home.match(/id="notice" role="status">\s*([^<]+)</)?.[1].trim(),
+    descriptions[0],
+  );
+});
+
 test("the cover introduces Amy and keeps the flip control and both discipline pairs", () => {
   const home = page("/");
   const opening = home.slice(

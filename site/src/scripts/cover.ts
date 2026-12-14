@@ -16,7 +16,7 @@ function initPrints(album: HTMLElement) {
         (Number(clip.dataset.slot) + clips.length - 1) % clips.length;
       clip.dataset.slot = String(slot);
       clip.ariaHidden = String(slot !== 0);
-      if (slot === 0) notice.textContent = clip.querySelector("img")!.alt;
+      if (slot === 0) notice.textContent = clip.dataset.description!;
       if (motionAllowed() && slot === clips.length - 1) {
         clip.animate(
           [
@@ -83,8 +83,8 @@ export function initCover() {
     const arrive = ease(p, 0.51, 0.9);
     reflection.style.opacity = String(arrive);
     reflection.style.transform = "translateY(" + (1 - arrive) * 10 + "svh)";
+    // Skip faded controls in the tab order. Keep the heading and mission readable.
     nav.inert = cue.inert = p > 0.19;
-    intro.inert = p > 0.45;
     album.inert = p > 0.48;
     if (nav.inert) nav.querySelector("details")!.open = false;
 

@@ -132,9 +132,13 @@
   aspect-ratio: 0.79;
   text-align: left;
   container-type: inline-size;
+  transition: scale 0.18s ease-out;
 }
 .pile:disabled {
   cursor: default;
+}
+html[data-motion="on"] .pile:enabled:active {
+  scale: 0.98;
 }
 .print {
   --r: 2deg;
@@ -148,7 +152,9 @@
     0 14px 32px #170f1b3d,
     0 1px 3px #16040742;
   transform: translate(var(--x), var(--y)) rotate(var(--r));
-  transition: transform 0.35s cubic-bezier(0.15, 0.83, 0.26, 1);
+  transition:
+    transform 0.35s cubic-bezier(0.15, 0.83, 0.26, 1),
+    rotate 0.3s ease-out;
   overflow: hidden;
 }
 .print[data-slot="1"] {
@@ -165,6 +171,14 @@
 }
 .print[data-slot="0"] {
   z-index: 3;
+}
+@media (hover: hover) {
+  html[data-motion="on"] .pile:hover .print[data-slot="1"] {
+    rotate: -3deg;
+  }
+  html[data-motion="on"] .pile:hover .print[data-slot="2"] {
+    rotate: 3deg;
+  }
 }
 .print .film {
   width: 100%;
