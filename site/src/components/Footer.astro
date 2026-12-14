@@ -1,6 +1,6 @@
 ---
 import { getSite } from "../lib/site";
-import Sketch from "./Sketch.astro";
+import Icon from "./Icon.astro";
 const { settings, stops } = await getSite();
 ---
 
@@ -16,24 +16,6 @@ const { settings, stops } = await getSite();
     </nav>
   </div>
   <a href="/#top">
-    Back to the lake <Sketch name="next" />
+    Back to the lake <Icon name="next" />
   </a>
 </footer>
-<style>
-  footer {
-    gap: 1em;
-    flex-wrap: wrap;
-  }
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.25em;
-    font:
-      600 clamp(15px, 1.15vw, 19px)/1.3 Figtree,
-      sans-serif;
-  }
-  nav a {
-    font-size: inherit;
-    margin: 0;
-  }
-</style>

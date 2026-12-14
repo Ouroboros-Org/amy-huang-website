@@ -61,7 +61,13 @@ leaves those two out. Vercel serves the built `404.html` for unknown paths.
 
 ## Gallery and motion
 
-The opening in `Hero.astro` has three flippable prints. `cover.ts` moves the foreground away as daylight gives way to fire on the same ridge. The two scenes take up the same amount of space with or without motion. The arrow goes to `#lake`.
+The opening in `Hero.astro` pairs Amy’s mission with three flippable images. The brush lettering in `Name.astro` has a text equivalent in the heading. Newsreader sets the main headings and mission. Kalam carries Amy’s greeting, asides, captions and the editable note. Figtree sets the navigation and body text.
+
+The full name links home. The yin-yang sun appears once, above “More within, more without” at the lake. Keep the four disciplines in two pairs so each row centres independently on a phone.
+
+The teaching page mentions retreats in development. Add details and a separate route when Amy has a programme to share.
+
+`cover.ts` moves the foreground away as daylight gives way to fire on the same ridge. The two scenes take up the same amount of space with or without motion. The arrow goes to `#lake`.
 
 After classes and shows, `gallery.ts` spreads eight prints around Amy’s words as the reader scrolls. The gallery stays open on the way into About. With JavaScript disabled or motion off, the two lake scenes appear in sequence and the prints form a grid. The motion control remembers the visitor’s choice across pages.
 
@@ -71,13 +77,13 @@ After classes and shows, `gallery.ts` spreads eight prints around Amy’s words 
 
 Keep camera originals outside the repository. Web versions live in `public/media/journal/`. Pair each silent H.264 loop with a WebP poster in the same framing. Use the original playback speed. The daylight ridge has two sources, selected by aspect ratio in `BackgroundMedia.astro` and `cover.css`.
 
-| Placement      | Current material                                        | When replacing it                                                                                                                                        |
-| -------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Opening prints | `embers`, `partners`, `reflection`                      | Keep space for the face in the upright crop.                                                                                                             |
-| Daylight       | `sky`, `lake` and `daylight`                            | Keep the top left of the wide VP9 WebM transparent. The portrait MP4 fills the width on phones.                                                          |
-| Dusk           | `fire-lake` and `fire-pan`                              | The 20.1 second loop plays at 50 fps. Match the central crop to the panorama and the mask in `cover.css`. Check the reflection and both seams in motion. |
-| Classes        | `courtyard` and `willows`                               | Both show Amy training. Add footage of her leading a class when available.                                                                               |
-| Shows          | `flames`, `after-dark` and `stage`                      | The last clip shows coloured stage lighting. A clear example of the LED act would help visitors choose.                                                  |
-| Hair and drone | Braid illustration and a sketched flight over the ridge | Use Amy’s own styling examples and an aerial clip.                                                                                                       |
+| Placement      | Current material                               | When replacing it                                                                                                                                        |
+| -------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opening prints | `embers`, `partners`, `reflection`             | Keep space for the face in the upright crop.                                                                                                             |
+| Daylight       | `sky`, `lake` and `daylight`                   | Keep the top left of the wide VP9 WebM transparent. The portrait MP4 fills the width on phones.                                                          |
+| Dusk           | `fire-lake` and `fire-pan`                     | The 20.1 second loop plays at 50 fps. Match the central crop to the panorama and the mask in `cover.css`. Check the reflection and both seams in motion. |
+| Classes        | `courtyard` and `willows`                      | Both show Amy training. Add footage of her leading a class when available.                                                                               |
+| Shows          | `flames`, `after-dark` and `stage`             | The last clip shows coloured stage lighting. A clear example of the LED act would help visitors choose.                                                  |
+| Hair and drone | Woven braid illustration and a lake photograph | Use Amy’s own styling examples and an aerial clip.                                                                                                       |
 
 The share image uses the daylight sky and ridge. The older city intro and full-screen cuts are unused. Their tools and third-party credits remain available.

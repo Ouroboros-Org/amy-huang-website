@@ -1,6 +1,6 @@
 ---
-import Drawings from "../components/Drawings.astro";
 import Effects from "../components/Effects.astro";
+import display from "@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url";
 import sansLatin from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import { CARD_HEIGHT, CARD_WIDTH, palette } from "../lib/brand";
@@ -34,6 +34,13 @@ const card = Astro.site ? new URL("/social-card.jpg", Astro.site) : undefined;
     <link
       rel="preload"
       href={sansLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={display}
       as="font"
       type="font/woff2"
       crossorigin
@@ -72,7 +79,6 @@ const card = Astro.site ? new URL("/social-card.jpg", Astro.site) : undefined;
     <a class="skip" href="#main">
       Skip to content
     </a>
-    <Drawings />
     <slot />
     <Effects />
   </body>

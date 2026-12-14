@@ -144,3 +144,75 @@ test("every page has a working enquiry path with or without a dashboard link", (
     assert.ok(html.includes('type="submit"'), route);
   }
 });
+
+test("the signature has a text equivalent and the sun appears only over the lake", () => {
+  const home = page("/");
+  const greeting = home.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1];
+  assert.ok(greeting);
+  assert.match(greeting.replace(/<[^>]+>/g, " "), /oh hi, I’m\s+Amy Huang/);
+  assert.match(greeting, /<svg\b[^>]*aria-hidden="true"/);
+  assert.equal(home.match(/class="balance"/g)?.length, 1);
+  assert.match(home, /class="reflection">\s*<svg class="balance"/);
+  for (const route of offerings) {
+    assert.doesNotMatch(page(route), /class="balance"/, route);
+  }
+});
+
+test("the flip control describes the first photo and has a caption for each turn", () => {
+  const home = page("/");
+  assert.match(home, /<button[^>]+class="pile"[^>]+aria-describedby="notice"/);
+  const descriptions = [...home.matchAll(/data-description="([^"]+)"/g)].map(
+    (match) => match[1],
+  );
+  const captions = [...home.matchAll(/class="caption">([^<]+)</g)].map(
+    (match) => match[1],
+  );
+  assert.equal(descriptions.length, 3);
+  assert.equal(captions.length, descriptions.length);
+  descriptions.forEach((description, i) => {
+    assert.ok(description.startsWith(`${i + 1} of ${descriptions.length}.`));
+    assert.ok(description.includes(captions[i]));
+  });
+  assert.equal(
+    home.match(/id="notice" role="status">\s*([^<]+)</)?.[1].trim(),
+    descriptions[0],
+  );
+});
+
+test("the cover introduces Amy and keeps the flip control and both discipline pairs", () => {
+  const home = page("/");
+  const opening = home.slice(
+    home.indexOf('id="top"'),
+    home.indexOf('id="work"'),
+  );
+  const copy = opening.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.ok(copy.includes("Amy Huang"));
+  assert.ok(
+    copy.includes("My mission is to help people get into their bodies"),
+  );
+  assert.ok(!copy.includes("travel a lot"));
+  assert.ok(opening.includes('<button type="button" class="pile"'));
+  assert.deepEqual(
+    [...opening.matchAll(/data-slot="(\d+)"/g)].map((m) => m[1]),
+    ["0", "1", "2"],
+  );
+  assert.equal([...opening.matchAll(/class="crafts"/g)].length, 2);
+  for (const label of [
+    "Martial Arts",
+    "Movement",
+    "Weapon Flow",
+    "Fire/LED Performance",
+  ])
+    assert.ok(copy.includes(label), label);
+});
+
+test("retreats are in development and the Canadian wedding enquiry stays on the hair page", () => {
+  const teaching = page("/teaching/");
+  assert.ok(
+    teaching.includes("Retreats") &&
+      teaching.includes("putting together movement retreats"),
+  );
+  assert.ok(!teaching.includes('href="/retreats/"'));
+  assert.ok(page("/hair/").includes('id="canada"'));
+  assert.ok(page("/").includes("my biggest fan."));
+});

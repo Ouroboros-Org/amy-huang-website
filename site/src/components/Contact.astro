@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import { getSite } from "../lib/site";
 import { canPrefill, withMessage } from "../lib/contact";
-import Sketch from "./Sketch.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
   message?: string;
@@ -27,7 +27,6 @@ const Note = direct ? "form" : "div";
   aria-labelledby="hi"
 >
   <div class="sign">
-    <Sketch name="amydraw" />
     <h2 id="hi">
       {words.join(" ")} <em>{last}</em>
     </h2>
@@ -45,13 +44,13 @@ const Note = direct ? "form" : "div";
     <div class="bottom">
       {direct ? (
         <button class="chat" type="submit">
-          <Sketch name="chat" /> {enquiry.label}
+          <Icon name="chat" /> {enquiry.label}
         </button>
       ) : (
         <>
           {whatsapp && (
             <a class="chat" href={whatsapp}>
-              <Sketch name="chat" /> {enquiry.label}
+              <Icon name="chat" /> {enquiry.label}
             </a>
           )}
           <button type="button" class={whatsapp ? "copy" : "chat copy"} hidden>
@@ -59,7 +58,7 @@ const Note = direct ? "form" : "div";
               "Copy message"
             ) : (
               <>
-                <Sketch name="chat" /> Copy for WhatsApp
+                <Icon name="chat" /> Copy for WhatsApp
               </>
             )}
           </button>

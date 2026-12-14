@@ -1,11 +1,12 @@
 ---
 import { getSite } from "../lib/site";
 import TopBar from "./TopBar.astro";
-import Sketch from "./Sketch.astro";
+import Icon from "./Icon.astro";
 import Name from "./Name.astro";
+import Sun from "./Sun.astro";
 import BackgroundMedia from "./BackgroundMedia.astro";
 const {
-  settings: { hero },
+  settings: { hero, name },
 } = await getSite();
 const [within, without] = hero.motto.split(", ");
 const prints = [
@@ -26,6 +27,9 @@ const prints = [
     still: true,
   },
 ];
+const descriptions = prints.map(
+  ({ alt, caption }, i) => `${i + 1} of ${prints.length}. ${alt} “${caption}”`,
+);
 ---
 
 <section class="journey" id="top" aria-labelledby="greeting">
@@ -44,26 +48,28 @@ const prints = [
       </div>
       <TopBar />
       <div class="intro">
-        <h1 id="greeting" aria-label="Oh hi, I’m Amy Huang">
+        <h1 id="greeting">
           <span class="hi">oh hi, I’m</span>
+          <span class="visually">{name}</span>
           <Name />
         </h1>
-        <p>
-          I teach <a href="/teaching/">kung fu</a>,{" "}
-          <a href="/performing/">perform</a>
-          <br />
-          and travel a lot.
-        </p>
+        <p class="mission">{hero.mission}</p>
       </div>
       <div class="album">
         <button
           type="button"
           class="pile"
-          aria-label="Flip to the next print"
+          aria-label="Flip through the photos and videos"
+          aria-describedby="notice"
           disabled
         >
           {prints.map(({ clip, caption, alt, still }, index) => (
-            <span class="print" data-slot={index} aria-hidden={index !== 0}>
+            <span
+              class="print"
+              data-slot={index}
+              data-description={descriptions[index]}
+              aria-hidden={index !== 0}
+            >
               <BackgroundMedia
                 type={still ? "still" : "video"}
                 src={"/media/journal/" + clip + (still ? ".webp" : ".mp4")}
@@ -74,20 +80,28 @@ const prints = [
             </span>
           ))}
           <span class="flip">
-            flip through <Sketch name="whip" />
+            flip through
+            <svg viewBox="0 0 127 66" aria-hidden="true">
+              <path
+                d="M4 13Q41 58 67 35C84 20 57 7 56 29C56 50 87 56 120 29M100 28Q119 28 122 25L116 45"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="3.3"
+                fill="none"
+              />
+            </svg>
+          </span>
+          <span class="turn">
+            <Icon name="flip" />
           </span>
         </button>
-        <span class="visually" id="notice" role="status"></span>
-        <span class="sparkles" aria-hidden="true">
-          <Sketch name="spark" />
-          <Sketch name="spark" />
+        <span class="visually" id="notice" role="status">
+          {descriptions[0]}
         </span>
       </div>
-      <div class="sun" aria-hidden="true">
-        <Sketch name="sunny" />
-      </div>
       <a href="#lake" class="down">
-        {hero.cue} <Sketch name="next" />
+        {hero.cue} <Icon name="next" />
       </a>
     </div>
     <div class="dusk">
@@ -99,35 +113,17 @@ const prints = [
         />
       </div>
       <div class="reflection">
-        <div class="balance" aria-hidden="true">
-          <svg
-            viewBox="0 0 124 120"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="4"
-            stroke-linecap="round"
-          >
-            <g transform="rotate(-24 62 60)">
-              <path
-                d="M66 21C11 15 7 96 60 99C114 103 116 22 60 21Z"
-                fill="#1e3969"
-              />
-              <path
-                d="M61 21C90 23 90 60 62 60C35 58 34 97 60 99C8 95 11 17 61 21Z"
-                fill="currentColor"
-              />
-              <circle cx="61" cy="40" r="6" fill="#1e3969" stroke="none" />
-              <circle cx="61" cy="79" r="6" fill="currentColor" stroke="none" />
-            </g>
-            <path d="M61 10L63 3M85 13L90 6M104 28L110 22M112 48L121 46M111 75L118 77M101 93L108 99M82 106L85 114M59 110L59 117M36 105L32 112M17 90L11 94M12 69L4 69M14 46L5 43M23 27L16 21M39 15L35 8" />
-          </svg>
-        </div>
+        <Sun />
         <h2>
           <span>{within},</span> <em>{without}</em>
         </h2>
         <p>
-          {hero.crafts.map((craft) => (
-            <span>{craft}</span>
+          {[hero.crafts.slice(0, 2), hero.crafts.slice(2)].map((pair) => (
+            <span class="crafts">
+              {pair.map((craft) => (
+                <span>{craft}</span>
+              ))}
+            </span>
           ))}
         </p>
       </div>

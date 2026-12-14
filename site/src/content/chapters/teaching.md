@@ -13,6 +13,8 @@ facts:
     value: Tell me where you’re based, how many people are coming and their ages and experience.
   - label: Online classes
     value: Send me your time zone and what you’d like to practise. I’ll let you know what’s available.
+  - label: Retreats
+    value: I’m putting together movement retreats. If you’d like to hear when they’re ready, let me know.
 cta:
   label: Ask about a class
   message: Hi Amy! Could you tell me about your upcoming classes?
