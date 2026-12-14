@@ -1,12 +1,15 @@
 ---
 import { getSite } from "../lib/site";
+import shade from "../assets/gallery/in-the-shade.webp";
 import Hero from "../components/Hero.astro";
 import BackgroundMedia from "../components/BackgroundMedia.astro";
+import Gallery from "../components/Gallery.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import Sketch from "../components/Sketch.astro";
 import Base from "../layouts/Base.astro";
+import "../styles/cover.css";
 import "../styles/gallery.css";
 const { settings, stops } = await getSite();
 const classes = stops.find((stop) => stop.id === "teaching")!;
@@ -28,15 +31,19 @@ const shows = stops.find((stop) => stop.id === "performing")!;
         <div class="spread">
           <div class="lesson">
             <div class="training">
-              <BackgroundMedia {...classes.data.background!} />
-            </div>
-            <figure class="sip">
               <BackgroundMedia
-                src="/media/journal/water.mp4"
-                poster="/media/journal/water.webp"
-                alt="Amy drinking water in the shade."
+                src="/media/journal/courtyard.mp4"
+                poster="/media/journal/courtyard.webp"
+                alt="Amy practising with the group in a sunlit courtyard."
               />
-              <figcaption>the important bit</figcaption>
+            </div>
+            <figure class="aside-photo">
+              <BackgroundMedia
+                type="still"
+                src={shade.src}
+                alt="Amy sharing a smile with her teacher under the trees."
+              />
+              <figcaption>when it clicks</figcaption>
             </figure>
             <svg class="rays" viewBox="0 0 95 92" aria-hidden="true">
               <path
@@ -50,24 +57,19 @@ const shows = stops.find((stop) => stop.id === "performing")!;
           </div>
           <div class="words">
             <h2>
-              I’m a student,
-              <br />
-              <em>too.</em>
+              Learn kung fu <em>with me.</em>
             </h2>
-            <p>That’s me in the courtyard, taking a class.</p>
             <p>
-              My favourite part of teaching is the look someone gives me when
-              they’ve just done the thing they told me they couldn’t do.{" "}
-              <i>“Wait, I did it!”</i>
+              I teach Shaolin kung fu, traditional weapons, qigong and tai chi
+              in private lessons, group classes and workshops.
             </p>
             <p>
-              I teach Shaolin kung fu, qigong and tai chi in private lessons,
-              groups and workshops.
+              My favourite part is seeing the look on someone’s face when they
+              realise, <i>“I am able.”</i>
             </p>
             <a class="ask" href="/teaching/">
               Classes &amp; workshops <Sketch name="next" />
             </a>
-            <About />
           </div>
         </div>
       </section>
@@ -78,7 +80,11 @@ const shows = stops.find((stop) => stop.id === "performing")!;
       >
         <div class="show">
           <div class="light">
-            <BackgroundMedia {...shows.data.background!} />
+            <BackgroundMedia
+              src="/media/journal/flames.mp4"
+              poster="/media/journal/flames.webp"
+              alt="Amy turns in the light of the flames."
+            />
             <span class="shine">
               <Sketch name="spark" />
               <Sketch name="spark" />
@@ -88,17 +94,16 @@ const shows = stops.find((stop) => stop.id === "performing")!;
           <div class="words">
             <Sketch name="firefriend" />
             <h2>
-              And then
-              <br />
-              there’s <em>fire.</em>
+              Fire &amp; LED <em>shows.</em>
             </h2>
             <p>
-              I’d spent years doing martial arts, acrobatics and dance. When I
-              found fire flow, all those pieces finally fit together.
+              When I found fire flow, something clicked. It felt like all those
+              years of martial arts, acrobatics and dance had been waiting to
+              come together.
             </p>
             <p>
-              I perform with fire and LED lights. You can also ask me about
-              Shaolin forms.
+              I perform fire and LED shows for festivals, stages and private
+              events. You can also book me for Shaolin forms.
             </p>
             <a class="ask" href="/performing/">
               Shows &amp; events <Sketch name="next" />
@@ -107,26 +112,22 @@ const shows = stops.find((stop) => stop.id === "performing")!;
         </div>
       </section>
     </div>
+    <Gallery />
+    <About />
     <div class="back paper">
-      <section id="also" aria-label="Hair and drone filming">
-        <p>
-          <span>P.S.</span> I also{" "}
+      <section id="also" aria-labelledby="also-title">
+        <h2 id="also-title">Beyond the practice</h2>
+        <div class="extras">
           <a href="/hair/">
             <Sketch name="braid" />
-            braid hair
-          </a>{" "}
-          and{" "}
+            <span>Braids &amp; wedding hair</span>
+          </a>
           <a href="/drone/">
             <Sketch name="drone" />
-            fly a drone
+            <span>Drone filming</span>
           </a>
-          .
-        </p>
-        <small>
-          Cornrows, festival hair, wedding hair and a view from up there.
-        </small>
+        </div>
       </section>
-
       <Contact />
       <Footer />
     </div>

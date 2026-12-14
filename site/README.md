@@ -44,7 +44,7 @@ leaves those two out. Vercel serves the built `404.html` for unknown paths.
 
 ## Pages and content
 
-- The home page in `src/pages/index.astro` links to all four offerings. The header, footer and next-page links follow the chapter order.
+- The home page in `src/pages/index.astro` links to all four offerings. The header puts classes and shows first. Hair and drone filming share a smaller section, Beyond the practice. The footer and next-page links include all four offerings.
 - `src/pages/[stop].astro` builds an offering page for each Markdown file with the default layout in `src/content/chapters/`. Its filename is the public route. Keep those names stable. The heading, lead, notes, enquiry prompts, draft message and optional clip live in the frontmatter.
 - `src/content/settings.json` holds Amy’s location, the contact channels and optional `weddingsUrl`. Missing details stay marked for the launch check. The Canadian wedding link leads to the hair page until it has a destination.
 - A draft stays in the browser. WhatsApp and email links use its current text when configured. Instagram opens the profile. Copy is available even when no destination is configured.
@@ -52,20 +52,23 @@ leaves those two out. Vercel serves the built `404.html` for unknown paths.
 
 ## Gallery and motion
 
-The cover in `Hero.astro` contains three flippable prints. `gallery.ts` moves the same prints into the gallery, brings in six stills, then reveals the ridge and its reflection. The native scroll position drives the sequence. Without JavaScript, or with motion paused or reduced, the gallery is a normal grid. The motion control remembers the visitor’s choice across pages.
+The opening in `Hero.astro` has three flippable prints. `cover.ts` moves the foreground away as daylight gives way to fire on the same ridge. The two scenes take up the same amount of space with or without motion. The arrow goes to `#lake`.
 
-`play-in-view.ts` plays only visible media, leaving covered clips, hidden tabs and paused motion still. Posters stay visible until a video frame is available. If a browser decodes the ridge without transparency, the transparent still stays in place. The separate `AlphaVideo.astro` component supports stacked clips prepared with `scripts/encode-alpha.sh`.
+After classes and shows, `gallery.ts` spreads eight prints around Amy’s words as the reader scrolls. The gallery stays open on the way into About. With JavaScript disabled or motion off, the two lake scenes appear in sequence and the prints form a grid. The motion control remembers the visitor’s choice across pages.
+
+`play-in-view.ts` plays visible clips and pauses covered prints, hidden scenes and background tabs. Posters stay visible until a video frame is available. If a browser decodes the wide ridge without transparency, its transparent poster stays in place. The separate `AlphaVideo.astro` component supports stacked clips prepared with `scripts/encode-alpha.sh`.
 
 ## Media
 
-Web versions live in `public/media/journal/`. Keep original footage outside the repository. Each loop has a WebP still with the same framing. Use a silent H.264 MP4 for ordinary clips. The ridge uses transparent VP9 WebM and a smaller phone cut. Its upper left corner must be transparent for the playback check.
+Keep camera originals outside the repository. Web versions live in `public/media/journal/`. Pair each silent H.264 loop with a WebP poster in the same framing. Use the original playback speed. The daylight ridge has two sources, selected by aspect ratio in `BackgroundMedia.astro` and `cover.css`.
 
-| Placement      | Current material                                        | When more material arrives                                                                             |
-| -------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Opening prints | `bend`, `mount`, `fan`                                  | Keep close vertical crops with room around the face.                                                   |
-| Landscape      | `sky`, `lake`, `lake-small`                             | Keep both sizes and the matching transparent posters in sync.                                          |
-| Classes        | `room`, `water`                                         | The courtyard shows Amy taking class. Use an actual teaching clip on the offering page when available. |
-| Shows          | `bonfire`                                               | Add a separate LED example when available.                                                             |
-| Hair and drone | Braid illustration and a sketched flight over the ridge | Use Amy’s own styling examples and an actual aerial clip.                                              |
+| Placement      | Current material                                        | When replacing it                                                                                                                                        |
+| -------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opening prints | `embers`, `partners`, `reflection`                      | Keep space for the face in the upright crop.                                                                                                             |
+| Daylight       | `sky`, `lake` and `daylight`                            | Keep the top left of the wide VP9 WebM transparent. The portrait MP4 fills the width on phones.                                                          |
+| Dusk           | `fire-lake` and `fire-pan`                              | The 20.1 second loop plays at 50 fps. Match the central crop to the panorama and the mask in `cover.css`. Check the reflection and both seams in motion. |
+| Classes        | `courtyard` and `willows`                               | Both show Amy training. Add footage of her leading a class when available.                                                                               |
+| Shows          | `flames`, `after-dark` and `stage`                      | The last clip shows coloured stage lighting. A clear example of the LED act would help visitors choose.                                                  |
+| Hair and drone | Braid illustration and a sketched flight over the ridge | Use Amy’s own styling examples and an aerial clip.                                                                                                       |
 
-The share image uses the same sky and ridge. The older city intro and full-screen cuts are unused. Their tools and third-party credits remain available.
+The share image uses the daylight sky and ridge. The older city intro and full-screen cuts are unused. Their tools and third-party credits remain available.

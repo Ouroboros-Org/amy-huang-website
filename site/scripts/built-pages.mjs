@@ -45,3 +45,58 @@ test("all internal links, fragments and media resolve on the built pages", () =>
     }
   }
 });
+
+test("the cover leads to classes and shows before the gallery and secondary work", () => {
+  const home = page("/");
+  const ids = [
+    "top",
+    "lake",
+    "card-teaching",
+    "card-performing",
+    "practice",
+    "about",
+    "also",
+    "contact",
+  ];
+  let position = -1;
+  for (const id of ids) {
+    const next = home.indexOf('id="' + id + '"');
+    assert.ok(next > position, "missing or out of order: " + id);
+    position = next;
+  }
+  assert.match(home, /href="#lake"/);
+  assert.match(home, /WhatsApp is usually the quickest way/);
+  const secondary = home.slice(
+    home.indexOf('id="also"'),
+    home.indexOf('id="contact"'),
+  );
+  for (const route of ["/hair/", "/drone/"]) {
+    assert.ok(secondary.includes('href="' + route + '"'));
+  }
+  const gallery = home.slice(
+    home.indexOf('id="practice"'),
+    home.indexOf('id="about"'),
+  );
+  assert.ok(gallery.includes("Sharing it is my work."));
+  assert.equal([...gallery.matchAll(/<img\b[^>]*\balt="[^"]+"/g)].length, 8);
+});
+
+test("both lake scenes have matching stills and no autoplay dependency", () => {
+  const home = page("/");
+  const opening = home.slice(
+    home.indexOf('id="top"'),
+    home.indexOf('id="work"'),
+  );
+  for (const name of ["lake.webm", "daylight.mp4", "fire-lake.mp4"]) {
+    assert.ok(opening.includes('src="/media/journal/' + name + '"'), name);
+    const poster = name.split(".")[0] + ".webp";
+    assert.ok(opening.includes("/media/journal/" + poster + '"'), poster);
+  }
+  for (const [, attributes] of opening.matchAll(/<video\b([^>]*)>/g)) {
+    assert.match(attributes, /\bmuted\b/);
+    assert.match(attributes, /\bplaysinline\b/);
+    assert.match(attributes, /\bloop\b/);
+    assert.match(attributes, /preload="none"/);
+    assert.doesNotMatch(attributes, /\bautoplay\b/);
+  }
+});

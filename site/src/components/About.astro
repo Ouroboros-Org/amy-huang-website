@@ -1,42 +1,87 @@
 ---
 import { render } from "astro:content";
+import { Image } from "astro:assets";
 import { getSite } from "../lib/site";
-const { settings, about, practice } = await getSite();
+import fan from "../assets/gallery/fan.webp";
+import Sketch from "./Sketch.astro";
+const { about } = await getSite();
 const { Content } = await render(about);
-const { Content: Practice } = await render(practice);
+const [first, ...rest] = about.data.title.split(" ");
 ---
 
-<section id="about" data-draft={about.data.draft || undefined}>
-  <details>
-    <summary>{about.data.title}</summary>
-    <Content />
-    <Practice />
-    <p>
-      <i>{settings.hero.motto}</i>
-    </p>
-    <p>{settings.hero.crafts.join(" · ")}</p>
-  </details>
+<section
+  class="paper"
+  id="about"
+  aria-labelledby="about-title"
+  data-draft={about.data.draft || undefined}
+>
+  <div class="spread">
+    <figure>
+      <Image
+        src={fan}
+        width={800}
+        alt="Amy sitting in the shade with a red folding fan during a break in training."
+      />
+      <figcaption>my biggest fan.</figcaption>
+      <Sketch name="whip" />
+    </figure>
+    <div class="words">
+      <h2 id="about-title">
+        {first} <em>{rest.join(" ")}</em>
+      </h2>
+      <Content />
+    </div>
+  </div>
 </section>
 <style>
-  details {
-    font-size: clamp(17px, 1.45vw, 23px);
+  .spread {
+    justify-content: center;
+    gap: 12%;
+    padding-block: clamp(78px, 9vw, 162px);
   }
-  summary {
-    cursor: pointer;
+  figure {
+    position: relative;
+    padding: 1.35%;
+    width: 35%;
+    background: #fffdf6;
+    box-shadow: 1px 5px 16px #56381938;
+    rotate: -6deg;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: 50% 70%;
+  }
+  figcaption {
+    font-size: clamp(22px, 2.4vw, 36px);
     color: var(--blue);
-    font-weight: 680;
-    line-height: 2.5;
+    rotate: -2deg;
+    padding: 5% 0 1%;
   }
-</style>
-
-<script>
-  const bio = document.querySelector<HTMLDetailsElement>("#about details")!;
-  function openBio() {
-    if (location.hash === "#about") {
-      bio.open = true;
-      bio.scrollIntoView({ block: "center", behavior: "instant" });
+  figure :global(svg) {
+    position: absolute;
+    width: 37%;
+    right: -26%;
+    bottom: 9%;
+    rotate: 165deg;
+    color: var(--red);
+  }
+  .words {
+    width: 48%;
+  }
+  .words :global(p) {
+    max-width: 40ch;
+  }
+  @media (max-width: 700px), (max-aspect-ratio: 4/5) {
+    figure {
+      width: min(73%, 320px);
+      padding: 3%;
+      margin: 0 auto 15% 8%;
+    }
+    .words {
+      width: 100%;
     }
   }
-  window.addEventListener("hashchange", openBio);
-  window.addEventListener("pageshow", openBio);
-</script>
+</style>

@@ -5,6 +5,8 @@ layout: about
 draft: true
 ---
 
-I’m Amy Huang. I teach kung fu and I perform. I’m also the one taking class in that courtyard.
+I was born in China and grew up in Canada. Years later, kung fu brought me back to China. Training there was a way of getting to know my roots and, in the process, myself.
 
-Movement has been a way of exploring the world, and myself, for as long as I can remember. I keep coming back to the same question. What else can my body do?
+My curiosity has taken me from kung fu temples in China to Muay Thai gyms in Thailand. Along the way I’ve picked up pieces of dance, aerial movement, soft acrobatics and weapon flow.
+
+Movement is where I feel most myself. Some days that means pushing myself to try something new. Other days it’s the moment a whole room of people finds its rhythm together.

@@ -17,7 +17,7 @@ const {
   alpha,
   type = "video",
 } = Astro.props;
-const small = "(max-width: 700px) and (max-height: 920px)";
+const portraitMedia = "(max-aspect-ratio: 4/5)";
 ---
 
 <span
@@ -27,7 +27,7 @@ const small = "(max-width: 700px) and (max-height: 920px)";
   data-state="poster"
 >
   <picture>
-    {portraitPoster && <source media={small} srcset={portraitPoster} />}
+    {portraitPoster && <source media={portraitMedia} srcset={portraitPoster} />}
     <img
       src={type === "still" ? src : poster}
       alt={alt}
@@ -37,7 +37,7 @@ const small = "(max-width: 700px) and (max-height: 920px)";
   </picture>
   {type === "video" && (
     <video muted playsinline loop preload="none" aria-hidden="true">
-      {portrait && <source media={small} src={portrait} />}
+      {portrait && <source media={portraitMedia} src={portrait} />}
       <source src={src} />
     </video>
   )}

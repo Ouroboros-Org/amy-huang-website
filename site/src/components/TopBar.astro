@@ -3,11 +3,14 @@ import Sketch from "./Sketch.astro";
 import { getSite } from "../lib/site";
 const { settings, stops } = await getSite();
 const links = [
+  ...stops
+    .filter((s) => s.id === "teaching" || s.id === "performing")
+    .map((s) => ({
+      href: "/" + s.id + "/",
+      label: s.data.short ?? s.data.nav,
+    })),
   { href: "/#about", label: "About" },
-  ...stops.map((s) => ({
-    href: "/" + s.id + "/",
-    label: s.data.short ?? s.data.nav,
-  })),
+  { href: "/#also", label: "Beyond the practice" },
 ];
 ---
 

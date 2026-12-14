@@ -86,6 +86,16 @@ const last = words.pop();
           <div>
             <h2>{data.title}</h2>
             <Content />
+            {id === "performing" && (
+              <figure class="stage">
+                <BackgroundMedia
+                  src="/media/journal/stage.mp4"
+                  poster="/media/journal/stage.webp"
+                  alt="Amy performing under red and green stage lights."
+                />
+                <figcaption>under the lights</figcaption>
+              </figure>
+            )}
             {data.badge && <p class="postscript">{data.badge}</p>}
             {id === "hair" && (
               <div id="canada">

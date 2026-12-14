@@ -5,7 +5,7 @@ nav: Teaching
 short: Classes
 kicker: Kung fu, qigong and tai chi
 lead: I teach Shaolin kung fu, including traditional weapons, as well as qigong and tai chi. We can work one to one, in a group or in a workshop.
-note: when it clicks
+note: in time with each other
 badge: Online classes are coming soon.
 facts:
   - label: Just you?
@@ -19,14 +19,16 @@ cta:
   message: Hi Amy! I’m interested in a class. I’d love to try
 background:
   type: video
-  src: /media/journal/room.mp4
-  poster: /media/journal/room.webp
+  src: /media/journal/willows.mp4
+  poster: /media/journal/willows.webp
   width: 1440
   height: 810
-  alt: Amy taking a class with others in a sunlit courtyard.
+  alt: Amy training with a group beside a pond and willow trees.
 draft: true
 ---
 
-My favourite part of teaching is the look someone gives me when they’ve just done the thing they told me they couldn’t do. _“Wait, I did it!”_
+Whether through martial arts, movement or weapon flow, I love witnessing that moment when something clicks. When someone suddenly feels _I am able_. When a room of people finds its rhythm together, and something bigger begins to take shape.
 
-Sometimes it happens to a whole room at once. We’ve been working on the same movement, each at our own pace, and suddenly everyone finds the same rhythm.
+I’m still a student, too. That’s me training with the group by the water. I know what it feels like to be the one working out where to put my feet.
+
+I believe wellbeing is something we cultivate through how we move, live and connect. A balance of discipline and play, strength and softness, intention and freedom.

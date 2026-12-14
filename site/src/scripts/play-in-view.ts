@@ -45,10 +45,24 @@ export function initPlayInView() {
   for (const film of films) {
     const video = film.querySelector("video");
     if (!video) continue;
+    // A picture reselects its source after rotation. A loaded video needs an explicit reload.
+    const media =
+      video.querySelector<HTMLSourceElement>("source[media]")?.media;
+    const portrait = media ? matchMedia(media) : undefined;
+    portrait?.addEventListener("change", () => {
+      film.dataset.state = "poster";
+      video.load();
+      sync(film);
+    });
     video.addEventListener("playing", () => {
       const reveal = () => {
         if (video.paused) return;
-        if (film.hasAttribute("data-alpha") && !hasTransparency(video)) {
+        // The phone take is a full-frame MP4. Only the wide WebM needs alpha.
+        if (
+          film.hasAttribute("data-alpha") &&
+          !portrait?.matches &&
+          !hasTransparency(video)
+        ) {
           film.dataset.state = "unsupported";
           video.pause();
         } else film.dataset.state = "playing";

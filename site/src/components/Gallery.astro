@@ -1,21 +1,18 @@
 ---
-import { Image } from "astro:assets";
+import { render } from "astro:content";
 import { getSite } from "../lib/site";
-import ridge from "../assets/gallery/amy-1.webp";
-import fire from "../assets/gallery/amy-2.webp";
-import stretch from "../assets/gallery/amy-4.webp";
-import classPhoto from "../assets/gallery/amy-5.webp";
-import lake from "../assets/gallery/lake.webp";
-import meadow from "../assets/about/photo.webp";
 const photos = [
-  { src: ridge, alt: "Spinning fire beneath the peaks" },
-  { src: stretch, alt: "A courtyard stretch in the shade" },
-  { src: fire, alt: "Fire trails over the lawn at night" },
-  { src: meadow, alt: "Holding a stance in a mountain meadow" },
-  { src: lake, alt: "The mountains reflected in the lake" },
-  { src: classPhoto, alt: "Practising together in the courtyard" },
-];
+  ["mountains", "Amy spinning fire on a mountain ridge."],
+  ["training", "Afternoon practice in the courtyard."],
+  ["stage", "Red and green stage lights."],
+  ["reflection", "Fire reflected in the lake at dusk."],
+  ["embers", "A portrait of Amy in firelight."],
+  ["gold", "Amy framed by two arcs of fire."],
+  ["willows", "Moving together by the water."],
+  ["turn", "Amy turning in the glow of the flames."],
+] as const;
 const { practice } = await getSite();
+const { Content } = await render(practice);
 const [first, ...rest] = practice.data.title.split(". ");
 ---
 
@@ -25,25 +22,29 @@ const [first, ...rest] = practice.data.title.split(". ");
   id="practice"
   data-draft={practice.data.draft || undefined}
 >
-  <h2 id="gallery-title">
-    {first}
-    {rest.length > 0 && (
-      <>
-        . <em>{rest.join(". ")}</em>
-      </>
-    )}
-  </h2>
-  <div class="snapshots">
-    {photos.map(({ src, alt }) => (
-      <figure class="snapshot">
-        <Image
-          src={src}
-          width={600}
-          alt={alt}
-          loading="eager"
-          fetchpriority="low"
-        />
-      </figure>
-    ))}
+  <div class="collage">
+    <div class="thought">
+      <h2 id="gallery-title">
+        {first}. <em>{rest.join(". ")}</em>
+      </h2>
+      <Content />
+    </div>
+    <div class="snapshots">
+      {photos.map(([photo, alt]) => (
+        <figure class="snapshot">
+          <img
+            src={"/media/journal/" + photo + ".webp"}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      ))}
+    </div>
   </div>
+  <span id="gallery" aria-hidden="true"></span>
 </section>
+<script>
+  import { initGallery } from "../scripts/gallery";
+  initGallery();
+</script>

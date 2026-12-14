@@ -18,14 +18,14 @@ cta:
   message: Hi Amy! I’m putting on an event and wanted to ask about
 background:
   type: video
-  src: /media/journal/bonfire.mp4
-  poster: /media/journal/bonfire.webp
-  width: 1344
-  height: 918
+  src: /media/journal/after-dark.mp4
+  poster: /media/journal/after-dark.webp
+  width: 1440
+  height: 810
   alt: Amy performing with fire on a lawn at night.
 draft: true
 ---
 
-I’d spent years doing martial arts, acrobatics and dance. When I found fire flow, all those pieces finally fit together.
+Over the years, I’ve gathered pieces from martial arts, acrobatics, dance and flow. When I eventually found fire flow, it felt like all those pieces had been waiting to come together.
 
-It felt like a new way to express everything I’d been building. Movement is where I feel most myself.
+Movement is where I feel most myself. Raw, real, strong, and in flow.

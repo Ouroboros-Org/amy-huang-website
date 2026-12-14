@@ -1,7 +1,7 @@
 .opening {
   background:
-    var(--blue) linear-gradient(105deg, #16326788, transparent),
-    url("/media/journal/sky.webp") center/cover;
+    linear-gradient(105deg, #0d2b68a6, #16326735),
+    var(--blue) url("/media/journal/sky.webp") center/cover;
   color: var(--milk);
   isolation: isolate;
   position: relative;
@@ -228,4 +228,23 @@
   .offering #contact {
     padding-top: 14vw;
   }
+}
+
+.stage {
+  width: min(94%, 490px);
+  background: #fffdf6;
+  padding: 2%;
+  margin: 2em auto 0;
+  rotate: -3deg;
+  box-shadow: 2px 6px 12px #37151424;
+}
+.stage .film {
+  aspect-ratio: 16/9;
+}
+.stage figcaption {
+  padding: 3% 0 1%;
+}
+#teaching .keepsake .film,
+#performing .keepsake .film {
+  aspect-ratio: 16/9;
 }

@@ -3,26 +3,27 @@ import { getSite } from "../lib/site";
 import TopBar from "./TopBar.astro";
 import Sketch from "./Sketch.astro";
 import Name from "./Name.astro";
-import Gallery from "./Gallery.astro";
 import BackgroundMedia from "./BackgroundMedia.astro";
 const {
   settings: { hero },
 } = await getSite();
+const [within, without] = hero.motto.split(", ");
 const prints = [
   {
-    clip: "bend",
-    caption: "my good side :)",
-    alt: "Amy bends backwards in the shade of the trees.",
+    clip: "embers",
+    caption: "just a little warmer",
+    alt: "Amy’s face lit by the fire beside her.",
   },
   {
-    clip: "mount",
-    caption: "okay, the serious one",
-    alt: "Amy performing on a mountain in the sunshine.",
+    clip: "partners",
+    caption: "it takes two",
+    alt: "Amy smiling with her training partner in the courtyard.",
   },
   {
-    clip: "fan",
-    caption: "my biggest fan.",
-    alt: "Amy takes a break with a red folding fan.",
+    clip: "reflection",
+    caption: "my stunt double",
+    alt: "Amy’s reflection in the lake at dusk.",
+    still: true,
   },
 ];
 ---
@@ -31,13 +32,13 @@ const prints = [
   <div class="landscape">
     <div class="cover">
       <div class="clouds"></div>
-      <div class="land">
+      <div class="day">
         <BackgroundMedia
           src="/media/journal/lake.webm"
-          portrait="/media/journal/lake-small.webm"
+          portrait="/media/journal/daylight.mp4"
           poster="/media/journal/lake.webp"
-          portraitPoster="/media/journal/lake-small.webp"
-          alt={hero.alt}
+          portraitPoster="/media/journal/daylight.webp"
+          alt="Amy practising kung fu on the ridge in the afternoon sun."
           alpha
         />
       </div>
@@ -48,21 +49,24 @@ const prints = [
           <Name />
         </h1>
         <p>
-          I teach <a href="/teaching/">kung fu</a>.<br />I also{" "}
-          <a href="/performing/">play with fire</a>.
+          I teach <a href="/teaching/">kung fu</a>,{" "}
+          <a href="/performing/">perform</a>
+          <br />
+          and travel a lot.
         </p>
       </div>
       <div class="album">
         <button
           type="button"
           class="pile"
-          aria-label="Flip to the next clip"
+          aria-label="Flip to the next print"
           disabled
         >
-          {prints.map(({ clip, caption, alt }, index) => (
+          {prints.map(({ clip, caption, alt, still }, index) => (
             <span class="print" data-slot={index} aria-hidden={index !== 0}>
               <BackgroundMedia
-                src={"/media/journal/" + clip + ".mp4"}
+                type={still ? "still" : "video"}
+                src={"/media/journal/" + clip + (still ? ".webp" : ".mp4")}
                 poster={"/media/journal/" + clip + ".webp"}
                 alt={alt}
               />
@@ -82,22 +86,56 @@ const prints = [
       <div class="sun" aria-hidden="true">
         <Sketch name="sunny" />
       </div>
-      <a href="#gallery" class="down">
+      <a href="#lake" class="down">
         {hero.cue} <Sketch name="next" />
       </a>
-      <div class="me note" aria-hidden="true">
-        that’s me <Sketch name="whip" />
+    </div>
+    <div class="dusk">
+      <div class="land">
+        <BackgroundMedia
+          src="/media/journal/fire-lake.mp4"
+          poster="/media/journal/fire-lake.webp"
+          alt={hero.alt}
+        />
       </div>
-      <div class="metoo note" aria-hidden="true">
-        my stunt double <Sketch name="whip" />
+      <div class="reflection">
+        <div class="balance" aria-hidden="true">
+          <svg
+            viewBox="0 0 124 120"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+            stroke-linecap="round"
+          >
+            <g transform="rotate(-24 62 60)">
+              <path
+                d="M66 21C11 15 7 96 60 99C114 103 116 22 60 21Z"
+                fill="#1e3969"
+              />
+              <path
+                d="M61 21C90 23 90 60 62 60C35 58 34 97 60 99C8 95 11 17 61 21Z"
+                fill="currentColor"
+              />
+              <circle cx="61" cy="40" r="6" fill="#1e3969" stroke="none" />
+              <circle cx="61" cy="79" r="6" fill="currentColor" stroke="none" />
+            </g>
+            <path d="M61 10L63 3M85 13L90 6M104 28L110 22M112 48L121 46M111 75L118 77M101 93L108 99M82 106L85 114M59 110L59 117M36 105L32 112M17 90L11 94M12 69L4 69M14 46L5 43M23 27L16 21M39 15L35 8" />
+          </svg>
+        </div>
+        <h2>
+          <span>{within},</span> <em>{without}</em>
+        </h2>
+        <p>
+          {hero.crafts.map((craft) => (
+            <span>{craft}</span>
+          ))}
+        </p>
       </div>
     </div>
-
-    <Gallery />
   </div>
-  <span id="gallery" aria-hidden="true"></span>
+  <span id="lake" aria-hidden="true"></span>
 </section>
 <script>
-  import { initGallery } from "../scripts/gallery";
-  initGallery();
+  import { initCover } from "../scripts/cover";
+  initCover();
 </script>

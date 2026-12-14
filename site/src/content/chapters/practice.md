@@ -5,4 +5,4 @@ layout: practice
 draft: true
 ---
 
-My practice takes me from grounded martial arts to aerial movement, soft acrobatics, dance and weapon flow. Some days I’m on stage. Other days I’m in a room full of people, learning a movement for the first time.
+My practice moves between discipline and play, tradition and exploration, training and performance.
