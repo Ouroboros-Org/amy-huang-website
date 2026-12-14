@@ -85,36 +85,39 @@
   transform: translate(-50%, -50%);
 }
 .cover .intro {
-  left: 31.5%;
-  width: 48%;
+  left: 28%;
+  width: min(41vw, 61svh, 760px);
+  text-align: center;
   z-index: 2;
-  text-shadow: 0 2px 20px #2c0f2530;
-}
-.role {
-  font-size: clamp(12px, 1vw, 18px);
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  margin: 0 0 1.65em 0.42em;
+  text-shadow: 0 2px 12px #2c0f2566;
 }
 .cover h1 {
-  font-size: min(10.3vw, 17svh);
-  line-height: 1;
-  letter-spacing: -0.053em;
-  word-spacing: 0.035em;
-  white-space: nowrap;
+  position: relative;
+  color: #ffceac;
+  width: 92%;
+  margin: 0 auto;
 }
-.cover h1 em {
+.hi {
+  position: absolute;
+  left: 6%;
+  top: 0;
   color: var(--white);
-  font-weight: 400;
+  font: 400 min(4.2vw, 6.4svh, 80px)/1 var(--hand);
+  letter-spacing: -0.05em;
+  rotate: -9deg;
+  translate: 0 -56%;
+}
+.cover h1 svg {
+  width: 100%;
+  rotate: -6deg;
+  overflow: visible;
 }
 .mission {
-  font-size: clamp(18px, min(1.7vw, 3.05svh), 32px);
-  max-width: 32ch;
-  text-wrap: pretty;
-  line-height: 1.45;
-  letter-spacing: -0.014em;
-  margin: 0.6em 0 0 0.28em;
+  font: 400 clamp(20px, min(2.16vw, 3.55svh), 42px)/1.22 var(--display);
+  max-width: 33ch;
+  text-wrap: balance;
+  letter-spacing: -0.016em;
+  margin: 0.18em auto 0;
 }
 .album {
   left: 74%;
@@ -175,47 +178,54 @@
   z-index: 2;
 }
 .caption,
-.flip {
+.turn {
   position: absolute;
   z-index: 4;
   bottom: 5%;
-  display: flex;
-  align-items: center;
-  min-height: 40px;
   pointer-events: none;
 }
 .caption {
-  left: 7%;
-  font: italic 400 clamp(18px, 5.85cqw, 28px)/1.1 var(--display);
-  padding-top: 0.22em;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font: 400 clamp(18px, 7.3cqw, 34px)/1.1 var(--hand);
+  letter-spacing: -0.035em;
+  rotate: -4deg;
 }
 .print:not([data-slot="0"]) .caption {
   visibility: hidden;
 }
 .flip {
-  right: 5%;
-  gap: 0.55em;
-  font-weight: 600;
-  font-size: clamp(13px, 4.1cqw, 18px);
-  line-height: 1;
-  translate: 0 3px;
-  text-shadow: 0 1px 5px #140b0b;
+  position: absolute;
+  right: 116%;
+  bottom: 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+  font: 400 clamp(18px, 7.2cqw, 36px)/1 var(--hand);
+  letter-spacing: -0.04em;
+  rotate: -9deg;
+  text-shadow: 0 1px 5px #34132b66;
 }
 .flip svg {
-  width: 38px;
-  padding: 8px;
-  border: 1px solid #fffc;
-  background: #1b12154d;
-  border-radius: 50%;
-  transition:
-    rotate 0.4s,
-    background-color 0.2s;
+  width: 3.8em;
+  rotate: -9deg;
+  transition: translate 0.25s;
 }
 .pile:is(:hover, :focus-visible) .flip svg {
-  rotate: 50deg;
-  background: #ffffff25;
+  translate: 6px 0;
 }
-.pile:disabled .flip {
+.turn {
+  display: none;
+  right: 6%;
+  width: clamp(29px, 15cqw, 40px);
+  border: 1px solid #fffc;
+  padding: 3%;
+  border-radius: 50%;
+  background: #1b12154d;
+}
+.pile:disabled :is(.flip, .turn) {
   display: none;
 }
 .pile:focus-visible {
@@ -243,32 +253,22 @@
   rotate: 90deg;
   filter: drop-shadow(0 1px 3px #0e1013);
 }
-@container (max-width: 328px) {
-  .caption {
-    font-size: clamp(15px, 8cqw, 20px);
-  }
+@media (max-aspect-ratio: 5/3), (max-width: 880px), (max-height: 540px) {
   .flip {
-    font-size: 0;
-  }
-  .flip svg {
-    width: 34px;
-    padding: 7px;
-  }
-}
-@container (max-width: 196px) {
-  .caption {
     display: none;
   }
-  .flip {
-    font-size: 13px;
-    width: 100%;
-    right: 0;
-    justify-content: center;
-    bottom: 2%;
+  .turn {
+    display: block;
   }
-  .flip svg {
-    width: 28px;
-    padding: 6px;
+  .pile:enabled .caption {
+    width: 78%;
+    bottom: 7%;
+    font-size: clamp(15px, 8.3cqw, 28px);
+  }
+}
+@container (max-width: 172px) {
+  .pile:enabled .caption {
+    display: none;
   }
 }
 @media (min-aspect-ratio: 2/1),
@@ -276,19 +276,18 @@
   .cover .masthead {
     top: 2%;
   }
-  .intro .role {
-    margin-bottom: 1em;
-    font-size: clamp(10px, 2.4svh, 15px);
-  }
   .cover .intro {
-    top: 46%;
+    top: 48%;
+    width: min(44vw, 77svh);
   }
   .cover h1 {
-    font-size: min(9.8vw, 16svh);
+    width: 62%;
+  }
+  .cover .hi {
+    font-size: 5.3svh;
   }
   .mission {
-    margin-top: 0.2em;
-    font-size: clamp(15px, 3.3svh, 22px);
+    font-size: clamp(15px, 3.8svh, 26px);
     max-width: 37ch;
   }
   .album {
@@ -301,30 +300,27 @@
 }
 @media (max-aspect-ratio: 1/1) {
   .cover .intro {
-    top: clamp(76px, 12svh, 150px);
+    top: 12.5svh;
     width: 92%;
     left: 50%;
-    text-align: center;
     transform: translateX(-50%);
   }
-  .role {
-    font-size: clamp(10px, 1.51svh, 17px);
-    margin: 0 0 min(4vw, 2svh);
-  }
   .cover h1 {
-    font-size: min(18.2vw, 10svh);
-    letter-spacing: -0.055em;
+    width: min(54vw, 22.5svh);
+  }
+  .cover .hi {
+    font-size: min(7vw, 3.4svh);
+    translate: 0 -64%;
   }
   .mission {
-    margin: 0.3em auto 0;
-    font-size: clamp(16px, min(4.3vw, 2.12svh), 24px);
-    text-wrap: balance;
-    max-width: min(30ch, 84vw);
-    line-height: 1.38;
+    font-size: clamp(17px, min(5.15vw, 2.45svh), 29px);
+    max-width: min(34ch, 84vw);
+    line-height: 1.16;
+    margin-top: 0.32em;
   }
   .album {
     left: 50%;
-    top: 55.8%;
+    top: 56.8%;
     width: min(58vw, 28.5svh);
   }
   .pile {
@@ -340,31 +336,28 @@
 /* A wider portrait crops the ridge more closely. Leave room for Amy above it. */
 @media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 1/1) {
   .cover .intro {
-    top: max(66px, 10.5svh);
+    top: max(101px, 13svh);
   }
   .mission {
-    max-width: min(35ch, 84vw);
+    max-width: min(37ch, 84vw);
   }
   .album {
-    top: 52.5%;
+    top: 54.5%;
     width: 26.5svh;
   }
 }
 @media (max-aspect-ratio: 1/1) and (max-height: 720px) {
   .cover .masthead {
-    top: 10px;
+    top: 8px;
   }
   .cover .intro {
-    top: 66px;
+    top: 78px;
   }
-  .intro .role {
-    font-size: 10px;
-    margin-bottom: 10px;
+  .cover h1 {
+    width: 20svh;
   }
   .mission {
-    margin-top: 0;
-    font-size: 15px;
-    line-height: 1.3;
+    font-size: 16px;
   }
   .album {
     top: 57%;
@@ -372,9 +365,6 @@
   }
 }
 @media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 1/1) and (max-height: 720px) {
-  .cover h1 {
-    font-size: 9.4svh;
-  }
   .album {
     top: 55%;
     width: 24svh;
@@ -382,17 +372,20 @@
 }
 @media (orientation: portrait) and (max-height: 565px) {
   .cover .intro {
-    top: 64px;
-  }
-  .intro .role {
-    display: none;
+    top: 71px;
   }
   .album {
     top: 56%;
-    width: 23svh;
+    width: max(110px, 23svh);
   }
   .cover h1 {
-    font-size: 10svh;
+    width: max(82px, 17svh);
+  }
+  .cover .hi {
+    font-size: 16px;
+  }
+  .mission {
+    font-size: 15px;
   }
 }
 .day,
@@ -468,10 +461,14 @@
 }
 .reflection h2 {
   font-size: min(5.65vw, 9svh, 116px);
-  margin-bottom: 0.22em;
+  margin-bottom: 0.33em;
 }
 .reflection em {
+  display: inline-block;
   color: var(--peach);
+  font: 400 1.06em/1 var(--hand);
+  letter-spacing: -0.06em;
+  rotate: -3deg;
   white-space: nowrap;
 }
 .reflection p {

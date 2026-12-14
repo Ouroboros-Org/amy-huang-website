@@ -17,7 +17,9 @@
 .thought em {
   color: var(--peach);
   display: block;
-  line-height: 0.98;
+  font: 400 1.05em/1 var(--hand);
+  letter-spacing: -0.055em;
+  rotate: -2.7deg;
   margin-top: 0.18em;
 }
 .thought p {

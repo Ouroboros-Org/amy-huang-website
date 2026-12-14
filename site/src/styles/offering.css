@@ -64,6 +64,13 @@
   color: var(--peach);
   margin: auto;
 }
+.keepsake {
+  rotate: 2.75deg;
+}
+#teaching .keepsake,
+.stage {
+  rotate: -2deg;
+}
 .keepsake figcaption {
   color: #f9ded3;
 }
@@ -113,7 +120,7 @@
 @media (max-width: 800px), (max-aspect-ratio: 4/5) {
   .first-page,
   .notes {
-    width: min(86%, 570px);
+    width: var(--column);
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(36px, 8vw, 60px);
     padding-block: clamp(58px, 9vw, 110px);

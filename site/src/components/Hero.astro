@@ -2,12 +2,12 @@
 import { getSite } from "../lib/site";
 import TopBar from "./TopBar.astro";
 import Icon from "./Icon.astro";
+import Name from "./Name.astro";
 import Sun from "./Sun.astro";
 import BackgroundMedia from "./BackgroundMedia.astro";
 const {
-  settings: { hero, name, role },
+  settings: { hero, name },
 } = await getSite();
-const [first, last] = name.split(" ");
 const [within, without] = hero.motto.split(", ");
 const prints = [
   {
@@ -45,9 +45,10 @@ const prints = [
       </div>
       <TopBar />
       <div class="intro">
-        <p class="role">{role}</p>
         <h1 id="greeting">
-          {first} <em>{last}</em>
+          <span class="hi">oh hi, I’m</span>
+          <span class="visually">{name}</span>
+          <Name />
         </h1>
         <p class="mission">{hero.mission}</p>
       </div>
@@ -70,7 +71,20 @@ const prints = [
             </span>
           ))}
           <span class="flip">
-            Flip through <Icon name="flip" />
+            flip through
+            <svg viewBox="0 0 127 66" aria-hidden="true">
+              <path
+                d="M4 13Q41 58 67 35C84 20 57 7 56 29C56 50 87 56 120 29M100 28Q119 28 122 25L116 45"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="3.3"
+                fill="none"
+              />
+            </svg>
+          </span>
+          <span class="turn">
+            <Icon name="flip" />
           </span>
         </button>
         <span class="visually" id="notice" role="status"></span>
@@ -88,9 +102,7 @@ const prints = [
         />
       </div>
       <div class="reflection">
-        <div class="balance" aria-hidden="true">
-          <Sun />
-        </div>
+        <Sun />
         <h2>
           <span>{within},</span> <em>{without}</em>
         </h2>

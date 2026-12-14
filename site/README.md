@@ -61,7 +61,9 @@ leaves those two out. Vercel serves the built `404.html` for unknown paths.
 
 ## Gallery and motion
 
-The opening in `Hero.astro` pairs Amy’s mission with three flippable images. Newsreader sets names, headings and captions. Figtree sets the rest. The sun and yin-yang mark links home and returns over the lake. Keep the four disciplines in two pairs so each row centres independently on a phone.
+The opening in `Hero.astro` pairs Amy’s mission with three flippable images. The brush lettering in `Name.astro` has a text equivalent in the heading. Newsreader sets the main headings and mission. Kalam carries Amy’s greeting, asides, captions and the editable note. Figtree sets the navigation and body text.
+
+The full name links home. The yin-yang sun appears once, above “More within, more without” at the lake. Keep the four disciplines in two pairs so each row centres independently on a phone.
 
 The teaching page mentions retreats in development. Add details and a separate route when Amy has a programme to share.
 

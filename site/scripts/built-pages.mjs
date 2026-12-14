@@ -145,6 +145,19 @@ test("every page has a working enquiry path with or without a dashboard link", (
   }
 });
 
+test("the signature has a text equivalent and the sun appears only over the lake", () => {
+  const home = page("/");
+  const greeting = home.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1];
+  assert.ok(greeting);
+  assert.match(greeting.replace(/<[^>]+>/g, " "), /oh hi, I’m\s+Amy Huang/);
+  assert.match(greeting, /<svg\b[^>]*aria-hidden="true"/);
+  assert.equal(home.match(/class="balance"/g)?.length, 1);
+  assert.match(home, /class="reflection">\s*<svg class="balance"/);
+  for (const route of offerings) {
+    assert.doesNotMatch(page(route), /class="balance"/, route);
+  }
+});
+
 test("the cover introduces Amy and keeps the flip control and both discipline pairs", () => {
   const home = page("/");
   const opening = home.slice(

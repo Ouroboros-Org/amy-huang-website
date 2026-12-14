@@ -1,6 +1,5 @@
 ---
 import Icon from "./Icon.astro";
-import Sun from "./Sun.astro";
 import { getSite } from "../lib/site";
 import { withMessage } from "../lib/contact";
 interface Props {
@@ -22,10 +21,8 @@ const links = [
 
 <header class="masthead">
   <a href="/#top" class="brand">
-    <Sun />
-    <span class:list={{ visually: Astro.url.pathname === "/" }}>
-      {settings.name}
-    </span>
+    {settings.name}
+    {Astro.url.pathname === "/" && <span class="role">{settings.role}</span>}
   </a>
   <nav aria-label="My work">
     <div class="wide-links">
