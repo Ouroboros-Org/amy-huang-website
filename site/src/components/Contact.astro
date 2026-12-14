@@ -1,92 +1,117 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
-import ContactLinks from "./ContactLinks.astro";
-import type { ContactDetails } from "../lib/contact";
-
-/**
- * The last section, back on the light page after the night of her work: "Say
- * hi" in the hero's thin, widely spaced capitals, her invitation large, her
- * words, and the ways to reach her, all centred. Nothing moves here, so an
- * action never shifts under a finger.
- */
+import { getSite } from "../lib/site";
+import { channelLabels, contactHref, type Channel } from "../lib/contact";
+import Sketch from "./Sketch.astro";
 interface Props {
-  entry: CollectionEntry<"chapters">;
-  contact: ContactDetails;
-  replyNote: string;
+  topic?: CollectionEntry<"chapters">["data"]["cta"];
 }
-
-const { entry, contact, replyNote } = Astro.props;
-const { Content } = await render(entry);
-const { title, note, draft } = entry.data;
+const { topic } = Astro.props;
+const { settings, contact } = await getSite();
+const { Content } = await render(contact);
+const channels = (Object.keys(channelLabels) as Channel[]).map((channel) => ({
+  channel,
+  href: contactHref(channel, settings.contact),
+}));
+const message = topic?.message ?? "Hi Amy! I wanted to ask you about";
 ---
 
 <section
-  class="contact"
-  id={entry.id}
-  data-draft={draft ? "" : undefined}
-  aria-labelledby={`${entry.id}-title`}
+  id="contact"
+  data-draft={contact.data.draft || undefined}
+  aria-labelledby="hi"
 >
-  <p class="contact__kicker">Say hi</p>
-  {note && <p class="contact__note hand">{note}</p>}
-  <h2 id={`${entry.id}-title`} data-reveal>
-    {title}
-  </h2>
-  <div class="contact__words prose">
-    <Content />
+  <div class="sign">
+    <Sketch name="amydraw" />
+    <h2 id="hi">
+      Say <em>hi!</em>
+    </h2>
+    <p>{contact.data.title}</p>
+    {!topic && <Content />}
   </div>
-  <ContactLinks details={contact} size="large" class="contact__links" />
-  <p class="contact__reply">{replyNote}</p>
+  <div class="letter">
+    <label for="draft">Your message</label>
+    <textarea id="draft" rows="3">{message + " "}</textarea>
+    <div class="bottom">
+      <button type="button" class="copy" hidden>
+        Copy message <Sketch name="next" />
+      </button>
+      <span id="feedback" role="status"></span>
+    </div>
+    <div class="channels">
+      {channels.map(({ channel, href }) => {
+        return href ? (
+          <a href={href} data-channel={channel}>
+            {channelLabels[channel]}
+          </a>
+        ) : (
+          <span data-placeholder={"Missing " + channelLabels[channel]}>
+            {channelLabels[channel]}
+          </span>
+        );
+      })}
+    </div>
+    {!channels.some((link) => link.href) ? (
+      <small>
+        Preview only. You can copy your message here. Sending will be available
+        once Amy adds her contact details.
+      </small>
+    ) : (
+      <small>
+        Open a chat or email to send your message. For Instagram, copy it first.{" "}
+        {settings.replyNote}
+      </small>
+    )}
+  </div>
 </section>
-
+<script>
+  import { withMessage } from "../lib/contact";
+  const draft = document.querySelector<HTMLTextAreaElement>("#draft")!;
+  const feedback = document.querySelector<HTMLElement>("#feedback")!;
+  const copy = document.querySelector<HTMLButtonElement>(".copy")!;
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>("[data-channel]"),
+  ].map((link) => ({ link, base: link.href }));
+  function update() {
+    feedback.textContent = "";
+    copy.disabled = !draft.value.trim();
+    for (const { link, base } of links)
+      link.href = withMessage(base, draft.value);
+  }
+  draft.addEventListener("input", update);
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(draft.value);
+      feedback.textContent = "Copied!";
+    } catch {
+      draft.focus();
+      draft.select();
+      feedback.textContent = "Select Copy on your device.";
+    }
+  });
+  update();
+</script>
 <style>
-  .contact {
-    display: grid;
-    justify-items: center;
-    gap: var(--space-3);
-    padding: var(--space-16) var(--page-margin);
-    border-top: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--text);
-    text-align: center;
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45em 1em;
+    margin-top: 1em;
+    font-weight: 650;
   }
-
-  /* The hero's film-title manner: thin capitals set wide, the space after the
-     last letter given back so it centres. */
-  .contact__kicker {
-    margin-inline-end: -0.45em;
-    font-size: 0.8125rem;
-    font-weight: 300;
-    letter-spacing: 0.45em;
-    text-transform: uppercase;
-    color: var(--text-2);
+  .channels a {
+    color: var(--blue);
   }
-
-  .contact__note {
-    rotate: var(--tilt-n2);
-    color: var(--text);
+  .channels span {
+    font-size: 0.875em;
+    color: #6b594a;
   }
-
-  .contact h2 {
-    max-width: 26ch;
-    font-size: var(--step-3);
-    line-height: 1.2;
+  .letter label {
+    margin-top: 0;
   }
-
-  .contact__words {
-    color: var(--text-2);
-  }
-
-  .contact__words :global(p) {
-    margin-inline: auto;
-  }
-
-  .contact :global(.contact__links) {
-    justify-content: center;
-    margin-top: var(--space-2);
-  }
-
-  .contact__reply {
-    font-size: var(--step--1);
-    color: var(--text-2);
+  .copy:disabled {
+    opacity: 0.55;
+    cursor: default;
   }
 </style>

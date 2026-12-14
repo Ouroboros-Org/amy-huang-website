@@ -1,8 +1,8 @@
 ---
 order: 7
-title: Interested in a class, a performance, a collaboration, or curious about something you saw here?
+title: What are you up to?
 layout: contact
 draft: true
 ---
 
-WhatsApp is usually the quickest way to reach me.
+A class, a show, a collaboration, or just curious about something you saw here? I’d love to hear from you.

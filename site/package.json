@@ -20,14 +20,15 @@
     "media:loop": "bash scripts/encode-loop.sh",
     "media:cut-intro": "bash scripts/cut-intro.sh",
     "astro": "astro",
-    "check:launch": "node scripts/check-launch.mjs dist"
+    "check:launch": "node scripts/check-launch.mjs dist",
+    "postbuild": "node --test scripts/built-pages.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/caveat": "^5.3.0",
-    "@fontsource-variable/sora": "^5.3.0",
-    "@fontsource/sora": "^5.3.0",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource/gaegu": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
     "astro": "^7.4.6",
-    "gsap": "^3.15.1",
     "satori": "^0.63.2",
     "sharp": "^0.35.5",
     "stacked-alpha-video": "^1.0.10"

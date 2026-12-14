@@ -1,41 +1,38 @@
 export type Channel = "whatsapp" | "email" | "instagram";
-
-export interface ContactDetails {
+interface ContactDetails {
   whatsapp?: string;
   email?: string;
   instagram?: string;
 }
-
 export const channelLabels: Record<Channel, string> = {
   whatsapp: "WhatsApp",
   email: "Email",
   instagram: "Instagram",
 };
 
-/**
- * The link for one way to reach Amy, or undefined while that detail is missing,
- * so callers render a placeholder instead of a dead or invented link.
- */
 export function contactHref(
   channel: Channel,
   details: ContactDetails,
-  message?: string,
 ): string | undefined {
+  const value = details[channel]?.trim();
+  if (!value) return;
   switch (channel) {
     case "whatsapp": {
-      if (!details.whatsapp) return undefined;
-      const number = details.whatsapp.replace(/\D/g, "");
-      const text = message ? `?text=${encodeURIComponent(message)}` : "";
-      return `https://wa.me/${number}${text}`;
+      const number = value.replace(/\D/g, "");
+      return number ? "https://wa.me/" + number : undefined;
     }
-    case "email": {
-      if (!details.email) return undefined;
-      const subject = message ? `?subject=${encodeURIComponent(message)}` : "";
-      return `mailto:${details.email}${subject}`;
-    }
-    case "instagram": {
-      if (!details.instagram) return undefined;
-      return `https://www.instagram.com/${details.instagram.replace(/^@/, "")}/`;
-    }
+    case "email":
+      return "mailto:" + value;
+    case "instagram":
+      return "https://www.instagram.com/" + value.replace(/^@/, "") + "/";
   }
+}
+
+// Keep the draft in the browser until the visitor chooses a channel.
+export function withMessage(base: string, message: string) {
+  if (!message.trim()) return base;
+  const encoded = encodeURIComponent(message);
+  if (base.startsWith("mailto:")) return base + "?body=" + encoded;
+  if (base.startsWith("https://wa.me/")) return base + "?text=" + encoded;
+  return base;
 }

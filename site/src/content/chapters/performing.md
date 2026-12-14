@@ -2,35 +2,30 @@
 order: 4
 title: Shows and events
 nav: Performing
-kicker: Fire and LED performance
-lead: Fire and LED shows for events and performances.
-note: in flow
+short: Shows
+kicker: Fire and LED shows
+lead: I perform with fire and LED lights. My shows bring together martial arts, dance, acrobatics and flow. You can also ask me about performing Shaolin forms.
+note: after dark
 facts:
-  - label: Fire
-    value: "[poi, staff and more]"
-  - label: LED
-    value: "[props and shows]"
-  - label: For
-    value: "[festivals, events, private parties]"
+  - label: What’s the occasion?
+    value: A festival, a private party, a stage show? Tell me the date, the city and who’ll be there.
+  - label: Where will I perform?
+    value: A photo of the space helps. Let me know if it’s indoors or outdoors and what your venue allows.
+  - label: Fire, LED or Shaolin forms?
+    value: Tell me what you’re drawn to, or the moment in the evening you’re imagining. We can talk through the timing and setup together.
 cta:
-  label: Book a show on WhatsApp
-  channel: whatsapp
-  message: Hi Amy, I'd like to ask about a performance.
+  label: Ask about a show
+  message: Hi Amy! I’m putting on an event and wanted to ask about
 background:
-  type: still
-  src: /media/placeholder/fire-stage.svg
-  portrait: /media/placeholder/fire-spin.svg
-  width: 1500
-  height: 1000
-  alt: Placeholder for footage of a fire show at night
+  type: video
+  src: /media/journal/bonfire.mp4
+  poster: /media/journal/bonfire.webp
+  width: 1344
+  height: 918
+  alt: Amy performing with fire on a lawn at night.
 draft: true
 ---
 
-When I found fire flow, something clicked. All the pieces I'd gathered from
-martial arts, acrobatics, dance, and flow came together, and gave me a new way
-to express what I'd been building.
+I’d spent years doing martial arts, acrobatics and dance. When I found fire flow, all those pieces finally fit together.
 
-Movement is where I feel most myself. Raw, real, strong, and in flow.
-
-[Amy: what a show looks like, how long it runs, and what she needs from the
-organiser.]
+It felt like a new way to express everything I’d been building. Movement is where I feel most myself.

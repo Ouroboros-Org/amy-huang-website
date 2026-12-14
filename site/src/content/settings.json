@@ -4,7 +4,7 @@
     "name": "Amy Huang",
     "role": "Kung fu teacher & performer",
     "currentlyIn": "Thailand",
-    "replyNote": "I usually reply within [a day or two]",
+    "replyNote": "",
     "contact": {},
     "hero": {
       "motto": "More within. More without.",
@@ -14,8 +14,8 @@
         "Weapon Flow",
         "Fire/LED Performance"
       ],
-      "cue": "Enter my world",
-      "alt": "Amy spinning fire on a ridge below the mountains and on a lawn at night, then stretching and training kung fu with a group in a courtyard."
+      "cue": "come along",
+      "alt": "On a ridge beneath the mountains, Amy moves in time with her reflection in the lake."
     }
   }
 ]

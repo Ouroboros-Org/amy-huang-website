@@ -1,32 +1,38 @@
----
-/**
- * Loads the page's motion (scripts/effects.ts: GSAP, the lens canvas and the
- * rest, most of the site's script) only when motion is allowed, and only once
- * the page has loaded and gone idle, so it never delays the first paint. Until
- * then, and without it, the page is complete and still.
- */
----
+<button
+  type="button"
+  class="pause"
+  aria-label="Pause motion"
+  title="Pause motion"
+  hidden
+>
+  <svg viewBox="0 0 42 42" aria-hidden="true">
+    <path
+      d="M25 3C11 1 4 10 3 21C4 40 32 48 39 25C43 13 32 1 19 3"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    />
+    <path class="stop" d="M14 13h5v16h-5zM23 13h5v16h-5z" fill="currentColor" />
+    <path class="play" d="M17 12L30 21L17 30Z" fill="currentColor" />
+  </svg>
+</button>
 
 <script>
-  import { motionAllowed, onMotionChange } from "../scripts/motion";
-
-  let started = false;
-  const start = () => {
-    if (started) return;
-    started = true;
-    import("../scripts/effects").then(({ initEffects }) => initEffects());
+  import {
+    motionPaused,
+    onMotionChange,
+    setMotionPaused,
+  } from "../scripts/motion";
+  import { initPlayInView } from "../scripts/play-in-view";
+  const toggle = document.querySelector<HTMLButtonElement>(".pause")!;
+  const update = () => {
+    toggle.title = toggle.ariaLabel = motionPaused()
+      ? "Play motion"
+      : "Pause motion";
   };
-  const whenIdle = (task: () => void) =>
-    "requestIdleCallback" in window
-      ? requestIdleCallback(task, { timeout: 1500 })
-      : setTimeout(task, 200);
-
-  if (motionAllowed()) {
-    if (document.readyState === "complete") whenIdle(start);
-    else window.addEventListener("load", () => whenIdle(start), { once: true });
-  } else {
-    onMotionChange(() => {
-      if (motionAllowed()) start();
-    });
-  }
+  toggle.hidden = !document.querySelector("[data-media]");
+  toggle.addEventListener("click", () => setMotionPaused(!motionPaused()));
+  onMotionChange(update);
+  update();
+  initPlayInView();
 </script>

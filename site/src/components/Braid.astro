@@ -1,0 +1,93 @@
+---
+/* A sketch from behind. Each successive loop tapers towards the ribbon. */
+const loops = Array.from({ length: 8 }, (_, i) => i);
+---
+
+<svg
+  viewBox="0 0 480 455"
+  aria-hidden="true"
+  fill="none"
+  stroke="#291e38"
+  stroke-width="4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path
+    fill="#f3a570"
+    d="M197 171L193 244C176 269 95 270 74 308L410 317C394 265 308 266 287 245L279 167Z"
+  />
+  <path
+    fill="#ffcc5e"
+    d="M148 259Q231 335 331 259C400 275 417 290 439 386Q292 452 40 395C64 267 97 282 148 259Z"
+  />
+  <g stroke="#c14831" stroke-width="3">
+    <path d="M118 275Q239 383 366 271M94 288Q234 427 391 284M72 313Q235 463 416 320M61 346Q97 384 141 405M425 353Q395 386 353 409" />
+  </g>
+  <path
+    fill="#2c2340"
+    d="M245 28C130 27 105 175 175 217L221 248L271 241C355 211 366 107 318 58Q292 27 245 28Z"
+  />
+  <g stroke="#7d5376" stroke-width="3">
+    <path d="M242 45Q138 53 165 171M222 63Q166 95 182 190M237 60Q173 118 218 212M247 43Q320 48 320 144M265 65Q324 120 284 192M250 65Q297 117 253 210M242 78Q207 142 246 215M180 110Q190 163 226 179M274 180Q304 170 320 137" />
+  </g>
+  <path d="M170 82Q225 122 314 74" stroke="#ff8275" stroke-width="5" />
+  {[0, 1, 2, 3, 4].map((i) => (
+    <g
+      transform={
+        "translate(" +
+        (171 + i * 34) +
+        " " +
+        (85 + 15 * Math.sin(i * 0.86)) +
+        ") rotate(" +
+        i * 16 +
+        ")"
+      }
+      stroke-width="2"
+    >
+      {[0, 60, 120].map((a) => (
+        <ellipse
+          rx="6"
+          ry="15"
+          fill="#fff5c8"
+          transform={"rotate(" + a + ")"}
+        />
+      ))}
+      <circle r="5" fill="#ff745a" />
+    </g>
+  ))}
+  <path
+    d="M251 360Q228 396 277 438Q248 394 286 369M259 363Q318 379 318 413Q321 443 345 434Q322 388 316 369"
+    fill="#ef664c"
+  />
+  <path d="M273 372Q250 420 309 436Q296 413 301 371Z" fill="#2c2340" />
+  {loops.map((i) => (
+    <g
+      transform={
+        "translate(" +
+        (236 + Math.sin(i * 0.8) * 13 + i * 7) +
+        " " +
+        (201 + i * 26 - i * i * 0.68) +
+        ") rotate(-12) scale(" +
+        (1 - i * 0.061) +
+        ")"
+      }
+      fill="#352644"
+    >
+      <path d="M-48 -8C-59 29 -15 32 8 55Q36 46 37 25Z" />
+      <path d="M48 -6Q56 24 0 53L-22 35Z" />
+      <path
+        stroke="#95678b"
+        stroke-width="3"
+        d="M-35 7L-8 26M-39 16L-25 26M30 13L-4 39M38 5L3 31"
+      />
+    </g>
+  ))}
+  <g transform="translate(282 369) rotate(-17)" fill="#fa6654">
+    <path d="M0 0Q-68 -65 -64 -10Q-64 20 0 0Q81 36 59 -21Q48 -43 0 0Z" />
+    <path d="M-29 -6L31 -9" />
+    <circle r="12" />
+  </g>
+  <g stroke="#ab3725" stroke-width="6">
+    <path d="M81 157L92 197M34 185L62 210M21 234L50 232M367 43L380 9M394 65L432 40M403 95L450 92" />
+  </g>
+</svg>

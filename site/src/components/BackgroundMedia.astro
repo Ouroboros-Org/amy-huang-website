@@ -1,81 +1,44 @@
 ---
-/**
- * Media that fills its parent card: a looping video or a still, cropped to fit,
- * with an optional portrait cut for phones. A video shows its poster until the
- * first frame plays; scripts/play-in-view.ts plays it while it is on screen.
- */
 interface Props {
-  type: "video" | "still";
   src: string;
   portrait?: string;
   poster?: string;
   portraitPoster?: string;
-  width: number;
-  height: number;
   alt: string;
+  alpha?: boolean;
+  type?: "video" | "still";
 }
-
-const { type, src, portrait, poster, portraitPoster, width, height, alt } =
-  Astro.props;
-const portraitMedia = "(orientation: portrait)";
-const still = type === "still" ? src : poster;
-const portraitStill = type === "still" ? portrait : portraitPoster;
+const {
+  src,
+  portrait,
+  poster,
+  portraitPoster,
+  alt,
+  alpha,
+  type = "video",
+} = Astro.props;
+const small = "(max-width: 700px) and (max-height: 920px)";
 ---
 
-<div
-  class="background"
-  data-media={type === "video" ? "" : undefined}
+<span
+  class="film"
+  data-media={type === "video" ? true : undefined}
+  data-alpha={alpha}
   data-state="poster"
 >
-  {still && (
-    <picture class="background__still">
-      {portraitStill && <source media={portraitMedia} srcset={portraitStill} />}
-      <img
-        src={still}
-        width={width}
-        height={height}
-        alt={type === "still" ? alt : ""}
-        decoding="async"
-      />
-    </picture>
-  )}
+  <picture>
+    {portraitPoster && <source media={small} srcset={portraitPoster} />}
+    <img
+      src={type === "still" ? src : poster}
+      alt={alt}
+      decoding={alpha ? "sync" : "async"}
+      fetchpriority={alpha ? "high" : "auto"}
+    />
+  </picture>
   {type === "video" && (
-    <video
-      class="background__video"
-      muted
-      playsinline
-      loop
-      preload="none"
-      aria-label={alt || undefined}
-    >
-      {portrait && <source media={portraitMedia} src={portrait} />}
+    <video muted playsinline loop preload="none" aria-hidden="true">
+      {portrait && <source media={small} src={portrait} />}
       <source src={src} />
     </video>
   )}
-</div>
-
-<style>
-  .background,
-  .background__still,
-  .background__video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .background__still img,
-  .background__video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .background__video {
-    opacity: 0;
-  }
-
-  .background[data-state="playing"] .background__video {
-    opacity: 1;
-  }
-</style>
+</span>

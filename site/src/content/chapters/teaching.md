@@ -2,35 +2,31 @@
 order: 3
 title: Classes and workshops
 nav: Teaching
+short: Classes
 kicker: Kung fu, qigong and tai chi
-lead: Shaolin kung fu, weapons, qigong and tai chi, in classes that move between discipline and play, tradition and exploration.
+lead: I teach Shaolin kung fu, including traditional weapons, as well as qigong and tai chi. We can work one to one, in a group or in a workshop.
 note: when it clicks
-badge: online classes, coming soon
+badge: Online classes are coming soon.
 facts:
-  - label: What
-    value: Shaolin kung fu, weapons, qigong, tai chi
-  - label: Who
-    value: Kids, adults, beginners [confirm]
-  - label: How
-    value: Private, groups, workshops
+  - label: Just you?
+    value: Tell me what you’d love to try and whether you’ve taken a class before. “I’ve never done this” is a perfectly good place to start.
+  - label: A group or a workshop?
+    value: Where are you based and how many of you are there? If you’re asking about classes for kids, adults or beginners, include ages and experience so I can check what fits.
+  - label: Online?
+    value: Let me know where you live and which practice you’re interested in.
 cta:
-  label: Book a class on WhatsApp
-  channel: whatsapp
-  message: Hi Amy, I'd like to book a kung fu class.
+  label: Ask about a class
+  message: Hi Amy! I’m interested in a class. I’d love to try
 background:
-  type: still
-  src: /media/placeholder/teaching-class.svg
-  width: 1500
-  height: 1000
-  alt: Placeholder for footage of Amy teaching a class
+  type: video
+  src: /media/journal/room.mp4
+  poster: /media/journal/room.webp
+  width: 1440
+  height: 810
+  alt: Amy taking a class with others in a sunlit courtyard.
 draft: true
 ---
 
-Whether through martial arts, movement, or weapon flow, I love witnessing that
-moment when something clicks. When someone suddenly feels _I am able_. When a
-room of people finds its rhythm together, and something bigger begins to take
-shape. Unity happens. And the magic begins.
+My favourite part of teaching is the look someone gives me when they’ve just done the thing they told me they couldn’t do. _“Wait, I did it!”_
 
-I believe wellbeing is something we cultivate through how we move, live, and
-connect. A balance of discipline and play, strength and softness, intention and
-freedom.
+Sometimes it happens to a whole room at once. We’ve been working on the same movement, each at our own pace, and suddenly everyone finds the same rhythm.
