@@ -1,12 +1,13 @@
 ---
 import { getSite } from "../lib/site";
 import TopBar from "./TopBar.astro";
-import Sketch from "./Sketch.astro";
-import Name from "./Name.astro";
+import Icon from "./Icon.astro";
+import Sun from "./Sun.astro";
 import BackgroundMedia from "./BackgroundMedia.astro";
 const {
-  settings: { hero },
+  settings: { hero, name, role },
 } = await getSite();
+const [first, last] = name.split(" ");
 const [within, without] = hero.motto.split(", ");
 const prints = [
   {
@@ -44,22 +45,17 @@ const prints = [
       </div>
       <TopBar />
       <div class="intro">
-        <h1 id="greeting" aria-label="Oh hi, I’m Amy Huang">
-          <span class="hi">oh hi, I’m</span>
-          <Name />
+        <p class="role">{role}</p>
+        <h1 id="greeting">
+          {first} <em>{last}</em>
         </h1>
-        <p>
-          I teach <a href="/teaching/">kung fu</a>,{" "}
-          <a href="/performing/">perform</a>
-          <br />
-          and travel a lot.
-        </p>
+        <p class="mission">{hero.mission}</p>
       </div>
       <div class="album">
         <button
           type="button"
           class="pile"
-          aria-label="Flip to the next print"
+          aria-label="Flip through the photos and videos"
           disabled
         >
           {prints.map(({ clip, caption, alt, still }, index) => (
@@ -74,20 +70,13 @@ const prints = [
             </span>
           ))}
           <span class="flip">
-            flip through <Sketch name="whip" />
+            Flip through <Icon name="flip" />
           </span>
         </button>
         <span class="visually" id="notice" role="status"></span>
-        <span class="sparkles" aria-hidden="true">
-          <Sketch name="spark" />
-          <Sketch name="spark" />
-        </span>
-      </div>
-      <div class="sun" aria-hidden="true">
-        <Sketch name="sunny" />
       </div>
       <a href="#lake" class="down">
-        {hero.cue} <Sketch name="next" />
+        {hero.cue} <Icon name="next" />
       </a>
     </div>
     <div class="dusk">
@@ -100,34 +89,18 @@ const prints = [
       </div>
       <div class="reflection">
         <div class="balance" aria-hidden="true">
-          <svg
-            viewBox="0 0 124 120"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="4"
-            stroke-linecap="round"
-          >
-            <g transform="rotate(-24 62 60)">
-              <path
-                d="M66 21C11 15 7 96 60 99C114 103 116 22 60 21Z"
-                fill="#1e3969"
-              />
-              <path
-                d="M61 21C90 23 90 60 62 60C35 58 34 97 60 99C8 95 11 17 61 21Z"
-                fill="currentColor"
-              />
-              <circle cx="61" cy="40" r="6" fill="#1e3969" stroke="none" />
-              <circle cx="61" cy="79" r="6" fill="currentColor" stroke="none" />
-            </g>
-            <path d="M61 10L63 3M85 13L90 6M104 28L110 22M112 48L121 46M111 75L118 77M101 93L108 99M82 106L85 114M59 110L59 117M36 105L32 112M17 90L11 94M12 69L4 69M14 46L5 43M23 27L16 21M39 15L35 8" />
-          </svg>
+          <Sun />
         </div>
         <h2>
           <span>{within},</span> <em>{without}</em>
         </h2>
         <p>
-          {hero.crafts.map((craft) => (
-            <span>{craft}</span>
+          {[hero.crafts.slice(0, 2), hero.crafts.slice(2)].map((pair) => (
+            <span class="crafts">
+              {pair.map((craft) => (
+                <span>{craft}</span>
+              ))}
+            </span>
           ))}
         </p>
       </div>

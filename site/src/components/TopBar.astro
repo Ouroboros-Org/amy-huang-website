@@ -1,5 +1,6 @@
 ---
-import Sketch from "./Sketch.astro";
+import Icon from "./Icon.astro";
+import Sun from "./Sun.astro";
 import { getSite } from "../lib/site";
 import { withMessage } from "../lib/contact";
 interface Props {
@@ -21,8 +22,10 @@ const links = [
 
 <header class="masthead">
   <a href="/#top" class="brand">
-    <Sketch name="amydraw" />
-    <span>{settings.name}</span>
+    <Sun />
+    <span class:list={{ visually: Astro.url.pathname === "/" }}>
+      {settings.name}
+    </span>
   </a>
   <nav aria-label="My work">
     <div class="wide-links">
@@ -53,7 +56,7 @@ const links = [
       href={whatsapp ? withMessage(whatsapp, message) : "#contact"}
       aria-label={whatsapp ? "Open WhatsApp" : "WhatsApp enquiry"}
     >
-      <Sketch name="chat" /> WhatsApp
+      <Icon name="chat" /> WhatsApp
     </a>
   </nav>
 </header>

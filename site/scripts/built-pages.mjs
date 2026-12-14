@@ -144,3 +144,41 @@ test("every page has a working enquiry path with or without a dashboard link", (
     assert.ok(html.includes('type="submit"'), route);
   }
 });
+
+test("the cover introduces Amy and keeps the flip control and both discipline pairs", () => {
+  const home = page("/");
+  const opening = home.slice(
+    home.indexOf('id="top"'),
+    home.indexOf('id="work"'),
+  );
+  const copy = opening.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.ok(copy.includes("Amy Huang"));
+  assert.ok(
+    copy.includes("My mission is to help people get into their bodies"),
+  );
+  assert.ok(!copy.includes("travel a lot"));
+  assert.ok(opening.includes('<button type="button" class="pile"'));
+  assert.deepEqual(
+    [...opening.matchAll(/data-slot="(\d+)"/g)].map((m) => m[1]),
+    ["0", "1", "2"],
+  );
+  assert.equal([...opening.matchAll(/class="crafts"/g)].length, 2);
+  for (const label of [
+    "Martial Arts",
+    "Movement",
+    "Weapon Flow",
+    "Fire/LED Performance",
+  ])
+    assert.ok(copy.includes(label), label);
+});
+
+test("retreats are in development and the Canadian wedding enquiry stays on the hair page", () => {
+  const teaching = page("/teaching/");
+  assert.ok(
+    teaching.includes("Retreats") &&
+      teaching.includes("putting together movement retreats"),
+  );
+  assert.ok(!teaching.includes('href="/retreats/"'));
+  assert.ok(page("/hair/").includes('id="canada"'));
+  assert.ok(page("/").includes("my biggest fan."));
+});

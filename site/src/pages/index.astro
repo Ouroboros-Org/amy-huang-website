@@ -1,13 +1,12 @@
 ---
 import { getSite } from "../lib/site";
-import shade from "../assets/gallery/in-the-shade.webp";
 import Hero from "../components/Hero.astro";
 import BackgroundMedia from "../components/BackgroundMedia.astro";
 import Gallery from "../components/Gallery.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
-import Sketch from "../components/Sketch.astro";
+import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import "../styles/cover.css";
 import "../styles/gallery.css";
@@ -29,31 +28,12 @@ const shows = stops.find((stop) => stop.id === "performing")!;
         data-draft={classes.data.draft || undefined}
       >
         <div class="spread">
-          <div class="lesson">
-            <div class="training">
-              <BackgroundMedia
-                src="/media/journal/courtyard.mp4"
-                poster="/media/journal/courtyard.webp"
-                alt="Amy practising with the group in a sunlit courtyard."
-              />
-            </div>
-            <figure class="aside-photo">
-              <BackgroundMedia
-                type="still"
-                src={shade.src}
-                alt="Amy sharing a smile with her teacher under the trees."
-              />
-              <figcaption>when it clicks</figcaption>
-            </figure>
-            <svg class="rays" viewBox="0 0 95 92" aria-hidden="true">
-              <path
-                d="M82 61L72 7M51 67Q30 46 21 41M42 84L6 83"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="6"
-                stroke-linecap="round"
-              />
-            </svg>
+          <div class="training">
+            <BackgroundMedia
+              src="/media/journal/courtyard.mp4"
+              poster="/media/journal/courtyard.webp"
+              alt="Amy practising with the group in a sunlit courtyard."
+            />
           </div>
           <div class="words">
             <h2>
@@ -68,7 +48,7 @@ const shows = stops.find((stop) => stop.id === "performing")!;
               realise, <i>“I am able.”</i>
             </p>
             <a class="ask" href="/teaching/">
-              Classes &amp; workshops <Sketch name="next" />
+              Classes &amp; workshops <Icon name="next" />
             </a>
           </div>
         </div>
@@ -85,14 +65,8 @@ const shows = stops.find((stop) => stop.id === "performing")!;
               poster="/media/journal/flames.webp"
               alt="Amy turns in the light of the flames."
             />
-            <span class="shine">
-              <Sketch name="spark" />
-              <Sketch name="spark" />
-              <Sketch name="spark" />
-            </span>
           </div>
           <div class="words">
-            <Sketch name="firefriend" />
             <h2>
               Fire &amp; LED <em>shows.</em>
             </h2>
@@ -105,7 +79,7 @@ const shows = stops.find((stop) => stop.id === "performing")!;
               also book me for Shaolin forms.
             </p>
             <a class="ask" href="/performing/">
-              Shows &amp; events <Sketch name="next" />
+              Shows &amp; events <Icon name="next" />
             </a>
           </div>
         </div>
@@ -113,20 +87,18 @@ const shows = stops.find((stop) => stop.id === "performing")!;
     </div>
     <Gallery />
     <About />
-    <div class="back paper">
-      <section id="also" aria-labelledby="also-title">
-        <h2 id="also-title">Beyond the practice</h2>
-        <div class="extras">
-          <a href="/hair/">
-            <Sketch name="braid" />
-            <span>Braids &amp; wedding hair</span>
-          </a>
-          <a href="/drone/">
-            <Sketch name="drone" />
-            <span>Drone filming</span>
-          </a>
-        </div>
-      </section>
+    <section id="also" aria-labelledby="also-title">
+      <h2 id="also-title">Beyond the practice</h2>
+      <div class="extras">
+        <a href="/hair/">
+          <span>Braids &amp; wedding hair</span> <Icon name="next" />
+        </a>
+        <a href="/drone/">
+          <span>Drone filming</span> <Icon name="next" />
+        </a>
+      </div>
+    </section>
+    <div class="back">
       <Contact />
       <Footer />
     </div>

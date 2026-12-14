@@ -1,11 +1,5 @@
 .gallery {
-  background: linear-gradient(
-    180deg,
-    #1b100f,
-    #152956 24%,
-    #3159a3 80%,
-    #6786bf
-  );
+  background: linear-gradient(180deg, #190f10, #2c1f29 38%, #402531 100%);
 }
 .collage {
   padding: 12vw 6vw;
@@ -21,7 +15,7 @@
   text-wrap: balance;
 }
 .thought em {
-  color: var(--lemon);
+  color: var(--peach);
   display: block;
   line-height: 0.98;
   margin-top: 0.18em;
@@ -40,9 +34,7 @@
   margin: 6vw auto 0;
 }
 .snapshot {
-  background: var(--milk);
-  padding: 4%;
-  box-shadow: 1px 7px 21px #0e112835;
+  box-shadow: 0 12px 25px #10080936;
   rotate: var(--tilt);
   aspect-ratio: 1.45;
 }
@@ -60,8 +52,8 @@
 }
 .snapshot:nth-child(1) {
   --x: -28vw;
-  --y: -32svh;
-  --tilt: -12deg;
+  --y: -33svh;
+  --tilt: -6deg;
 }
 .snapshot:nth-child(2) {
   --x: 0vw;
@@ -70,8 +62,8 @@
 }
 .snapshot:nth-child(3) {
   --x: 29vw;
-  --y: -32svh;
-  --tilt: 13deg;
+  --y: -33svh;
+  --tilt: 7deg;
 }
 .snapshot:nth-child(4) {
   --x: -36vw;
@@ -96,7 +88,7 @@
 .snapshot:nth-child(8) {
   --x: 28vw;
   --y: 32svh;
-  --tilt: -13deg;
+  --tilt: -7deg;
 }
 .spreading {
   height: calc(1.7 * var(--screen));
@@ -121,7 +113,6 @@
   top: 50%;
   left: 50%;
   width: min(21vw, 34svh, 440px);
-  padding: min(0.83vw, 1.35svh, 18px);
   translate: calc(-50% + var(--open, 0) * var(--x))
     calc(-50% + var(--open, 0) * var(--y));
 }
@@ -151,7 +142,6 @@
   }
   .spreading .snapshot {
     width: min(36vw, 24svh);
-    padding: 1.45vw;
   }
   .spreading .snapshot:is(:nth-child(4), :nth-child(5)) {
     width: min(32vw, 18svh);
@@ -167,7 +157,7 @@
     max-width: 34ch;
   }
   .snapshot:nth-child(1) {
-    --x: -32vw;
+    --x: -30vw;
     --y: -34svh;
   }
   .snapshot:nth-child(2) {
@@ -175,7 +165,7 @@
     --y: -28svh;
   }
   .snapshot:nth-child(3) {
-    --x: 31vw;
+    --x: 30vw;
     --y: -37svh;
   }
   .snapshot:nth-child(4) {
@@ -196,7 +186,7 @@
   }
   .snapshot:nth-child(8) {
     --x: -3vw;
-    --y: 26.5svh;
+    --y: 28svh;
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {

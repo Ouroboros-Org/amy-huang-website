@@ -29,7 +29,7 @@ const chapters = defineCollection({
     /** Heading across the opening spread. */
     kicker: z.string().optional(),
     lead: z.string().optional(),
-    /** A short note in Amy's handwriting. */
+    /** A short photo caption. */
     note: z.string().optional(),
     facts: z
       .array(z.object({ label: z.string(), value: z.string() }))
@@ -54,6 +54,7 @@ const settings = defineCollection({
     weddingsUrl: z.url().optional(),
     hero: z.object({
       motto: z.string(),
+      mission: z.string(),
       crafts: z.array(z.string()).min(1),
       cue: z.string(),
       alt: z.string(),

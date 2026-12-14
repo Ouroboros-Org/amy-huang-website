@@ -9,9 +9,7 @@ interface Identity {
   role: string;
 }
 export function socialCardAlt({ name, role }: Identity) {
-  return (
-    name + ", " + role + ", moving on a mountain ridge beneath a blue sky."
-  );
+  return name + ", " + role + ", moving on a mountain ridge at dusk.";
 }
 export async function renderSocialCard({ name, role }: Identity) {
   const media = (file: string) =>
@@ -26,18 +24,18 @@ export async function renderSocialCard({ name, role }: Identity) {
           alignItems: "center",
           width,
           height,
-          paddingTop: 75,
+          paddingTop: 95,
         },
         children: [
           {
             type: "div",
             props: {
               style: {
-                fontFamily: "Kalam",
+                fontFamily: "Newsreader",
                 fontSize: 134,
                 lineHeight: 1.24,
-                color: palette.yellow,
-                transform: "rotate(-5deg)",
+                color: palette.page,
+                letterSpacing: -6,
               },
               children: name,
             },
@@ -45,7 +43,11 @@ export async function renderSocialCard({ name, role }: Identity) {
           {
             type: "div",
             props: {
-              style: { fontFamily: "Gaegu", fontSize: 58, color: palette.page },
+              style: {
+                fontFamily: "Newsreader",
+                fontSize: 43,
+                color: palette.page,
+              },
               children: role,
             },
           },
@@ -59,9 +61,17 @@ export async function renderSocialCard({ name, role }: Identity) {
     .extract({ top: 0, left: 0, width, height: 390 })
     .png()
     .toBuffer();
-  return sharp(await media("sky"))
+  const sky = await sharp(await media("sky"))
     .resize(width, height)
+    .greyscale()
+    .png()
+    .toBuffer();
+  const sunset = Buffer.from(
+    '<svg width="1200" height="630"><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#211724"/><stop offset=".5" stop-color="#834453"/><stop offset="1" stop-color="#f6af87"/></linearGradient><rect width="100%" height="100%" fill="url(#sky)" opacity=".84"/></svg>',
+  );
+  return sharp(sky)
     .composite([
+      { input: sunset },
       { input: ridge, top: height - 390, left: 0 },
       { input: Buffer.from(words) },
     ])

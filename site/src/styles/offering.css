@@ -1,249 +1,144 @@
 .opening {
-  background:
-    linear-gradient(105deg, #0d2b68a6, #16326735),
-    var(--blue) url("/media/journal/sky.webp") center/cover;
-  color: var(--milk);
-  isolation: isolate;
+  background: linear-gradient(120deg, #30232e, #6f4048);
+  color: var(--white);
   position: relative;
-  overflow: clip;
 }
-.opening:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--grain);
-  mix-blend-mode: soft-light;
-  opacity: 0.15;
+#teaching .opening {
+  background: linear-gradient(120deg, #1d2827, #44504a);
+}
+#performing .opening {
+  background: #190f10;
+}
+#hair .opening {
+  background: radial-gradient(ellipse at 75% 44%, #783847, #411e2c 79%);
+}
+#drone .opening {
+  background: linear-gradient(120deg, #1f222b, #49434a);
 }
 .first-page,
 .notes {
+  width: min(86%, 1500px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8%;
-  max-width: 1640px;
   margin: auto;
-  padding: clamp(148px, 13vw, 230px) 8% clamp(100px, 10vw, 170px);
+  padding-block: clamp(92px, 9vw, 164px);
 }
 .first-page {
-  min-height: min(870px, 92svh);
+  min-height: min(92svh, 960px);
+  align-items: center;
+  padding-top: clamp(140px, 12vw, 220px);
 }
 .offering h1 {
-  font:
-    500 clamp(54px, 6.6vw, 120px)/0.99 Book,
-    Georgia,
-    serif;
-  letter-spacing: -0.055em;
-  text-wrap: balance;
-  margin-bottom: 0.38em;
+  font-size: clamp(54px, 6.35vw, 119px);
+  margin-bottom: 0.3em;
 }
-.offering h1 em,
-.opening .ask {
-  color: var(--lemon);
+.opening :is(.ask, em) {
+  color: var(--peach);
 }
 .invitation p,
 .story p,
 .prompts {
-  font-size: clamp(17px, 1.45vw, 24px);
+  font-size: clamp(17px, 1.38vw, 23px);
   line-height: 1.55;
   max-width: 39ch;
   margin: 0 0 0.9em;
   text-wrap: pretty;
 }
-.keepsake {
-  transform: rotate(5deg);
-  background: #fffaf0;
-  color: var(--blue);
-  position: relative;
-  padding: 3%;
-  box-shadow: 2px 6px 21px #110c2542;
+.keepsake img,
+.stage img {
+  width: 100%;
+  height: auto;
 }
-.keepsake .film {
-  aspect-ratio: 1.37;
+.keepsake .film,
+.stage .film {
+  aspect-ratio: 16/9;
+}
+#drone .keepsake img {
+  aspect-ratio: 1.15;
+  object-fit: cover;
+}
+#hair .keepsake svg {
+  width: 100%;
+  max-height: min(58svh, 680px);
+  color: var(--peach);
+  margin: auto;
 }
 .keepsake figcaption {
-  font-size: clamp(21px, 2.1vw, 38px);
-  padding: 4% 0 0;
-}
-.sticker {
-  position: absolute;
-  right: -12%;
-  top: -19%;
-  width: 26%;
-  color: var(--lemon);
-  transform: rotate(8deg);
-  filter: drop-shadow(0 1px 3px #5028154d);
-}
-#performing .opening {
-  background: #1b100f;
-}
-#performing .keepsake {
-  transform: rotate(-4deg);
-  background: #ffe5ba;
-  color: #5b2010;
-}
-#performing .sticker {
-  color: #fe8d59;
-  top: -15%;
-}
-#hair .opening {
-  background: #ffc9c3;
-  color: #452137;
-}
-#hair .masthead,
-#hair .masthead :is(.brand svg, a[aria-current]),
-#hair .masthead a:not(.hello):hover,
-#hair .opening :is(.ask, em) {
-  color: #89272b;
-  text-shadow: none;
-  text-decoration-color: currentColor;
-}
-#hair .keepsake {
-  background: none;
-  box-shadow: none;
-  padding: 0 6%;
-  transform: rotate(-5deg);
-  color: #82242b;
-}
-#hair .keepsake figcaption {
-  transform: rotate(10deg);
-  position: absolute;
-  right: -5%;
-  bottom: -8%;
-}
-#drone .keepsake {
-  transform: rotate(6deg);
-}
-.flight {
-  background:
-    url("/media/journal/lake.webp") center 3% / auto 152%,
-    url("/media/journal/sky.webp") center/cover;
-  position: relative;
-  color: var(--milk);
-}
-.flight div {
-  width: 37%;
-  position: absolute;
-  right: 3%;
-  top: 0;
-  transform: rotate(-14deg);
-  color: var(--lemon);
+  color: #f9ded3;
 }
 .notes {
-  align-items: start;
-  padding-block: clamp(75px, 9vw, 160px) 5vw;
+  padding-bottom: clamp(42px, 5vw, 120px);
 }
 .story h2 {
-  font-size: clamp(42px, 4.7vw, 85px);
-  text-wrap: balance;
+  font-size: clamp(44px, 5vw, 85px);
 }
 .story h3 {
-  font: 400 clamp(23px, 2.15vw, 36px)/1.14 Ink;
-  color: var(--red);
-  margin: 1em 0 0.45em;
-  transform: rotate(-3deg);
-}
-.story h3:first-child {
-  margin-top: 0;
-}
-.story em {
-  display: inline;
-  white-space: nowrap;
+  font: italic 400 clamp(29px, 2.7vw, 50px)/1.14 var(--display);
+  color: var(--clay);
+  letter-spacing: -0.03em;
+  margin: 1em 0 0.5em;
 }
 .prompts {
-  max-width: 46ch;
+  max-width: 45ch;
 }
+.prompts h3,
 .prompts dl {
   margin: 0;
 }
 .prompts dt {
-  margin-top: 1.2em;
-  font-weight: 730;
+  margin: 1.3em 0 0.25em;
+  font-weight: 650;
 }
 .prompts dd {
-  margin: 0.16em 0 0.84em;
+  margin: 0 0 0.9em;
+}
+.stage {
+  width: min(92%, 500px);
+  margin-top: 2em;
 }
 .next-stop {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  margin: 0 auto;
+  padding: 1.9em 6%;
+  border-top: 1px solid #40253130;
+  color: var(--clay);
   flex-wrap: wrap;
-  gap: 0.45em;
-  font: 700 clamp(19px, 2vw, 32px)/1.28 Pen;
-  padding: 1em 5% 3em;
-  text-decoration: none;
+  text-align: center;
 }
 .next-stop span {
-  color: var(--red);
-  text-decoration: underline;
+  font: italic 400 clamp(24px, 2.2vw, 43px)/1.15 var(--display);
+  letter-spacing: -0.03em;
 }
-.next-stop svg {
-  width: 1.64em;
-  color: var(--red);
-}
-.offering .back {
-  min-height: 0;
-}
-.offering #contact {
-  padding-top: 8vw;
-}
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-aspect-ratio: 4/5) {
   .first-page,
   .notes {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding: 110px 8.5% 80px;
+    width: min(86%, 570px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(36px, 8vw, 60px);
+    padding-block: clamp(58px, 9vw, 110px);
   }
   .first-page {
     min-height: 0;
+    padding-top: clamp(118px, 20vw, 160px);
   }
   .offering h1 {
-    font-size: clamp(45px, 11vw, 74px);
+    font-size: clamp(46px, 12.2vw, 84px);
   }
-  .keepsake {
-    width: min(96%, 440px);
-    justify-self: center;
-  }
-  .sticker {
-    right: -9%;
-  }
-  .notes {
-    padding-block: 70px 1em;
-  }
-  .notes p,
+  .stage,
   .invitation p,
-  .prompts {
-    max-width: 50ch;
+  .story p {
+    width: 100%;
+    max-width: none;
   }
-  #hair .keepsake {
-    max-width: 340px;
+  #hair .keepsake svg {
+    max-height: 370px;
   }
-  .sticker {
-    width: 21%;
-    right: -6%;
-    top: -13%;
+  .next-stop {
+    gap: 0.6em;
+    flex-direction: column;
   }
-  .offering #contact {
-    padding-top: 14vw;
+  .next-stop svg {
+    display: none;
   }
-}
-
-.stage {
-  width: min(94%, 490px);
-  background: #fffdf6;
-  padding: 2%;
-  margin: 2em auto 0;
-  rotate: -3deg;
-  box-shadow: 2px 6px 12px #37151424;
-}
-.stage .film {
-  aspect-ratio: 16/9;
-}
-.stage figcaption {
-  padding: 3% 0 1%;
-}
-#teaching .keepsake .film,
-#performing .keepsake .film {
-  aspect-ratio: 16/9;
 }

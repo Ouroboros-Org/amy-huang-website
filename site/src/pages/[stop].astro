@@ -5,8 +5,11 @@ import BackgroundMedia from "../components/BackgroundMedia.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import TopBar from "../components/TopBar.astro";
-import Sketch from "../components/Sketch.astro";
+import Icon from "../components/Icon.astro";
 import Braid from "../components/Braid.astro";
+import { Image } from "astro:assets";
+import shade from "../assets/gallery/in-the-shade.webp";
+import lake from "../assets/gallery/lake.webp";
 import { getSite } from "../lib/site";
 import { withMessage } from "../lib/contact";
 import "../styles/offering.css";
@@ -42,41 +45,18 @@ const last = words.pop();
             </h1>
             <p>{data.lead}</p>
             <a class="ask" href="#contact">
-              {data.cta?.label} <Sketch name="next" />
+              {data.cta?.label} <Icon name="next" />
             </a>
           </div>
           <figure class="keepsake">
             {data.background && <BackgroundMedia {...data.background} />}
-            {id === "teaching" && (
-              <div class="sticker">
-                <Sketch name="sunny" />
-              </div>
-            )}
-            {id === "performing" && (
-              <div class="sticker">
-                <Sketch name="firefriend" />
-              </div>
-            )}
             {id === "hair" && <Braid />}
             {id === "drone" && (
-              <div class="flight">
-                <svg
-                  viewBox="0 0 500 360"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 174C119 314 285 103 184 96C113 92 141 262 358 114"
-                    stroke-width="5"
-                    stroke-dasharray="10 14"
-                  />
-                </svg>
-                <div>
-                  <Sketch name="drone" />
-                </div>
-              </div>
+              <Image
+                src={lake}
+                width={920}
+                alt="The mountain ridge reflected in the lake at dusk."
+              />
             )}
             <figcaption>{data.note}</figcaption>
           </figure>
@@ -87,6 +67,16 @@ const last = words.pop();
           <div>
             <h2>{data.title}</h2>
             <Content />
+            {id === "teaching" && (
+              <figure class="stage">
+                <Image
+                  src={shade}
+                  width={800}
+                  alt="Amy sharing a smile with her teacher under the trees."
+                />
+                <figcaption>when it clicks</figcaption>
+              </figure>
+            )}
             {id === "performing" && (
               <figure class="stage">
                 <BackgroundMedia
@@ -131,12 +121,12 @@ const last = words.pop();
             </dl>
             <a class="ask" href="#contact">
               {data.cta?.label}
-              <Sketch name="next" />
+              <Icon name="next" />
             </a>
           </div>
         </div>
         <a class="next-stop" href={"/" + next.id + "/"}>
-          Up next <span>{next.data.kicker}</span> <Sketch name="next" />
+          Up next <span>{next.data.kicker}</span> <Icon name="next" />
         </a>
       </section>
     </article>

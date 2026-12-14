@@ -20,18 +20,18 @@ function initPrints(album: HTMLElement) {
       if (motionAllowed() && slot === clips.length - 1) {
         clip.animate(
           [
-            { transform: "rotate(6deg)", zIndex: 4 },
+            { transform: "rotate(2deg)", zIndex: 4 },
             {
-              transform: "translate(72%,-12%) rotate(18deg)",
+              transform: "translate(64%,-8%) rotate(12deg)",
               zIndex: 4,
               offset: 0.49,
             },
             {
-              transform: "translate(73%,-12%) rotate(18deg)",
+              transform: "translate(65%,-8%) rotate(12deg)",
               zIndex: 0,
               offset: 0.5,
             },
-            { transform: "translate(4%,2%) rotate(14deg)", zIndex: 0 },
+            { transform: "translate(6%,1%) rotate(8deg)", zIndex: 0 },
           ],
           { duration: 500, easing: "ease-in-out" },
         );
@@ -48,7 +48,6 @@ export function initCover() {
     day = get(".day"),
     dusk = get(".dusk");
   const album = get(".album"),
-    sun = get(".sun"),
     intro = get(".intro");
   const nav = get(".masthead"),
     cue = get(".down"),
@@ -81,8 +80,6 @@ export function initCover() {
     album.style.translate = 6 * p + "vw " + -p * 117 + "svh";
     album.style.rotate = p * 11 + "deg";
     album.style.opacity = String(1 - ease(p, 0.2, 0.49));
-    sun.style.opacity = String(1 - ease(p, 0, 0.33));
-    sun.style.rotate = p * 110 + "deg";
     const arrive = ease(p, 0.51, 0.9);
     reflection.style.opacity = String(arrive);
     reflection.style.transform = "translateY(" + (1 - arrive) * 10 + "svh)";
@@ -114,7 +111,7 @@ export function initCover() {
     root.classList.toggle("moving", motionAllowed());
     if (!motionAllowed()) {
       root.style.removeProperty("--rise");
-      for (const el of [nav, cue, album, sun, intro, dusk, reflection]) {
+      for (const el of [nav, cue, album, intro, dusk, reflection]) {
         el.removeAttribute("style");
         el.inert = false;
       }
